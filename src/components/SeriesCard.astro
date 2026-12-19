@@ -16,9 +16,9 @@ const words = lang === 'en' ? wordTotal(chapters) : wanWords(chapters);
 ---
 
 <a class="series-card" href={seriesUrl(series.id, lang)}>
-  {series.data.cover && (
+  {(meta.cover ?? series.data.cover) && (
     <div class="sc-cover">
-      <img src={SITE.base + series.data.cover} alt={meta.title} width="1400" height="764" loading="eager" />
+      <img src={SITE.base + (meta.cover ?? series.data.cover)} alt={meta.title} width="1280" height="680" loading="eager" />
     </div>
   )}
   <div class="sc-body">

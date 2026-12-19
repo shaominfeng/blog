@@ -71,13 +71,13 @@ const range = [series.data.start, series.data.end].filter(Boolean).join(' — ')
     </p>
   )}
 
-  {series.data.cover && (
+  {(meta.cover ?? series.data.cover) && (
     <figure class="page-cover">
       <img
-        src={SITE.base + series.data.cover}
+        src={SITE.base + (meta.cover ?? series.data.cover)}
         alt={meta.title}
-        width="1408"
-        height="768"
+        width="1280"
+        height="680"
         fetchpriority="high"
       />
       <figcaption>
@@ -184,7 +184,7 @@ const range = [series.data.start, series.data.end].filter(Boolean).join(' — ')
                 </span>
                 <span class="row-tags">
                   {chapter.data.tags.map((tag) => (
-                    <span class={'tag' + (tag === TAG.deep ? ' tag-hot' : '')}>{tag}</span>
+                    <span class={'tag' + (tag === TAG.deep || tag === 'Deep dive' ? ' tag-hot' : '')}>{tag}</span>
                   ))}
                 </span>
                 <span class="row-time">{t.article.minutes(minutesOf(chapter))}</span>

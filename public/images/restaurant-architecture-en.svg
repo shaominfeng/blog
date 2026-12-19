@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">The four-layer restaurant analogy for an AI system</title>
+  <desc id="desc">Customer layer (user), front-of-house service team (inference layer), kitchen (model and compute layer), and tools/resources layer (Skills cookbooks, MCP procurement, Function Calling utensils).</desc>
+  <style>
+    .bg { fill: #f7f3eb; }
+    .card { fill: #fffdf8; stroke: #c3b7a2; stroke-width: 1.5; }
+    .card-hot { fill: #fdf4ee; stroke: #cd431d; stroke-width: 2.2; }
+    .sub { fill: #fffdf8; stroke: #d9d0bf; stroke-width: 1.2; }
+    .sans { font-family: "Inter Variable", system-ui, -apple-system, sans-serif; }
+    .serif { font-family: "Instrument Serif", Georgia, serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ink { fill: #17140f; }
+    .ink2 { fill: #453e33; }
+    .ink3 { fill: #6f6656; }
+    .acc { fill: #cd431d; }
+    .arr { stroke: #a53214; stroke-width: 1.8; fill: none; }
+  </style>
+  <defs>
+    <marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#a53214" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="680"/>
+  <rect x="24" y="24" width="1152" height="632" rx="4" fill="none" stroke="#d9d0bf" stroke-width="1"/>
+
+  <text class="mono acc" x="60" y="68" font-size="12" letter-spacing="2">MENTAL MODEL</text>
+  <text class="serif ink" x="60" y="108" font-size="40">Understanding AI Systems Through a Restaurant</text>
+
+  <g transform="translate(60, 140)">
+    <rect class="card" width="510" height="200" rx="6"/>
+    <rect width="510" height="5" rx="2" fill="#453e33"/>
+    <text class="mono ink3" x="24" y="34" font-size="11.5" letter-spacing="1.2">LAYER 01 · CUSTOMER</text>
+    <text class="serif ink" x="24" y="70" font-size="28">Customer = User</text>
+    <rect class="sub" x="24" y="90" width="462" height="48" rx="4"/>
+    <text class="sans ink" x="40" y="119" font-size="13.5">“A Sichuan banquet for 8, budget 2,000, two no-spice.”</text>
+    <text class="sans ink3" x="24" y="168" font-size="12.5">2022: spell out every step → 2026: state the goal and constraints</text>
+  </g>
+
+  <g transform="translate(630, 140)">
+    <rect class="card" width="510" height="200" rx="6"/>
+    <rect width="510" height="5" rx="2" fill="#17140f"/>
+    <text class="mono ink3" x="24" y="34" font-size="11.5" letter-spacing="1.2">LAYER 03 · KITCHEN / MODEL</text>
+    <text class="serif ink" x="24" y="70" font-size="28">Head Chef = AI Model</text>
+    <rect class="sub" x="24" y="90" width="222" height="82" rx="4"/>
+    <text class="sans ink" x="40" y="116" font-size="13.5" font-weight="600">Skill &amp; memory</text>
+    <text class="sans ink2" x="40" y="138" font-size="12">Parameters = craft</text>
+    <text class="sans ink3" x="40" y="158" font-size="12">Context = 4K → 100K → 2M</text>
+    <rect class="sub" x="264" y="90" width="222" height="82" rx="4"/>
+    <text class="sans ink" x="280" y="116" font-size="13.5" font-weight="600">Stoves &amp; power</text>
+    <text class="sans ink2" x="280" y="138" font-size="12">Stoves = GPU cluster</text>
+    <text class="sans ink3" x="280" y="158" font-size="12">Flame = compute throughput</text>
+  </g>
+
+  <line class="arr" x1="315" y1="340" x2="315" y2="386" marker-end="url(#ra)"/>
+  <text class="mono acc" x="328" y="368" font-size="11">ORDER / GOAL</text>
+  <path class="arr" d="M 570 468 L 600 468 L 600 240 L 622 240" marker-end="url(#ra)"/>
+  <line class="arr" x1="885" y1="340" x2="885" y2="386" marker-end="url(#ra)"/>
+  <text class="mono acc" x="898" y="368" font-size="11">TOOLS &amp; RESOURCES</text>
+
+  <g transform="translate(60, 392)">
+    <rect class="card-hot" width="510" height="214" rx="6"/>
+    <rect width="510" height="6" rx="2" fill="#cd431d"/>
+    <text class="mono acc" x="24" y="36" font-size="11.5" letter-spacing="1.2">LAYER 02 · SERVICE TEAM / INFERENCE (CORE)</text>
+    <text class="serif ink" x="24" y="72" font-size="28">Front of House = Inference</text>
+    <rect class="sub" x="24" y="92" width="144" height="74" rx="4"/>
+    <text class="sans ink" x="96" y="120" text-anchor="middle" font-size="13" font-weight="600">Assistants</text>
+    <text class="sans ink3" x="96" y="144" text-anchor="middle" font-size="11.5">History · Compact</text>
+    <rect class="sub" x="182" y="92" width="146" height="74" rx="4" stroke="#cd431d" stroke-width="1.5"/>
+    <text class="sans acc" x="255" y="120" text-anchor="middle" font-size="13" font-weight="600">Agent Lead</text>
+    <text class="sans ink2" x="255" y="144" text-anchor="middle" font-size="11.5">Plan · Route · Cost</text>
+    <rect class="sub" x="342" y="92" width="144" height="74" rx="4"/>
+    <text class="sans ink" x="414" y="120" text-anchor="middle" font-size="13" font-weight="600">API Gateway</text>
+    <text class="sans ink3" x="414" y="144" text-anchor="middle" font-size="11.5">Auth · Billing</text>
+    <text class="sans ink2" x="24" y="192" font-size="12">Same-class chefs feel worlds apart when the service team differs.</text>
+  </g>
+
+  <g transform="translate(630, 392)">
+    <rect class="card" width="510" height="214" rx="6"/>
+    <rect width="510" height="5" rx="2" fill="#0d9488"/>
+    <text class="mono ink3" x="24" y="36" font-size="11.5" letter-spacing="1.2">LAYER 04 · TOOLS &amp; RESOURCES</text>
+    <text class="serif ink" x="24" y="72" font-size="28">Cookbooks, Market &amp; Utensils</text>
+    <rect class="sub" x="24" y="92" width="144" height="92" rx="4"/>
+    <text class="sans ink" x="96" y="122" text-anchor="middle" font-size="13" font-weight="600">Skills</text>
+    <text class="sans ink2" x="96" y="146" text-anchor="middle" font-size="11.5">Cookbooks &amp; SOPs</text>
+    <text class="sans ink3" x="96" y="166" text-anchor="middle" font-size="11">“How to do it”</text>
+    <rect class="sub" x="182" y="92" width="146" height="92" rx="4"/>
+    <text class="sans ink" x="255" y="122" text-anchor="middle" font-size="13" font-weight="600">MCP</text>
+    <text class="sans ink2" x="255" y="146" text-anchor="middle" font-size="11.5">Procurement API</text>
+    <text class="sans ink3" x="255" y="166" text-anchor="middle" font-size="11">“What to connect”</text>
+    <rect class="sub" x="342" y="92" width="144" height="92" rx="4"/>
+    <text class="sans ink" x="414" y="122" text-anchor="middle" font-size="13" font-weight="600">Function Call</text>
+    <text class="sans ink2" x="414" y="146" text-anchor="middle" font-size="11.5">Knife, pan, spatula</text>
+    <text class="sans ink3" x="414" y="166" text-anchor="middle" font-size="11">Basic primitives</text>
+  </g>
+
+  <text class="mono ink3" x="1140" y="638" text-anchor="end" font-size="11">FIG. 02 · ALLEN SHAO</text>
+</svg>

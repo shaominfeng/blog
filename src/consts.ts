@@ -7,7 +7,7 @@ export const SITE = {
   description:
     'Allen Shao 的技术写作：AI 大模型、Agent 架构、云安全与企业实践。包括连载系列与单篇长文。',
   author: 'Allen Shao',
-  authorEn: '邵敏峰',
+  authorAlt: '邵敏峰',
   email: 'shaominfeng8@gmail.com',
   github: 'https://github.com/shaominfeng',
   personalSite: SITE_URL + '/',

@@ -6,7 +6,6 @@ part: "prologue"
 order: 0
 readingTime: 5
 tags: []
-cover: "/images/evolution-ai-capability.webp"
 date: "2026-01-27"
 updated: "2026-02-24"
 ---
@@ -78,7 +77,7 @@ Which yields a reading rule: **whenever you see “X is dead / X is the future�
 - **Only 30 minutes**: this chapter plus the restaurant analogy in chapter 2. You get the whole picture and a mental model.
 - **Want the chronological pass**: chapters 3 through 7, one year per chapter, putting models, protocols and products back at the moment they appeared.
 - **The engineer's view**: chapters 8 through 11, the four technical threads — context, Prompt, MCP, Skills — plus chapters 12 through 14 on the inference layer, enterprise adoption and what's next.
-- **The full read**: 14 chapters, about 18,000 characters, a bit over an hour.
+- **The full read**: 14 chapters, roughly 15,000 Chinese characters in the original, about an hour.
 
 ## Conclusion in one line
 

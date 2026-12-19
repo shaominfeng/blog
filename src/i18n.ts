@@ -256,7 +256,7 @@ const en = {
   about: {
     title: 'About this collection',
     seoName: 'About this collection',
-    description: 'How these essays are researched and written, their scope, changelog and licence.',
+    description: 'How these essays are researched and written, their scope, changelog and license.',
     label: 'About / Methodology',
     intro:
       "One engineer's writing space: following a timeline and a set of technical questions to spell out what I have built, what I have read, and which potholes I fell into. This page covers how the writing works, where its data comes from, and what changed when.",
@@ -266,7 +266,7 @@ const en = {
       chapters: 'Chapters',
       span: 'Span',
       length: 'Length',
-      license: 'Licence',
+      license: 'License',
       structureOf: (series: number, essays: number) => series + ' series + ' + essays + ' essays',
       chaptersOf: (n: number) => String(n),
       lengthOf: (words: string) => '~' + words + ' words',
@@ -292,10 +292,10 @@ const en = {
     nextText:
       'The collection keeps growing: more standalone notes on tooling, architecture post-mortems and engineering practice. The next series is in preparation.',
     changelogTitle: 'Changelog',
-    licenseTitle: 'Licence and contact',
+    licenseTitle: 'License and contact',
     licenseLead: 'Text is licensed under ',
     licenseTail:
-      ': read and repost freely for non-commercial use, with credit and a link back. Images are my own and share the same licence.',
+      ': read and repost freely for non-commercial use, with credit and a link back. Images are my own and share the same license.',
     contactLead: 'Feedback, corrections or collaboration: ',
     homeLink: 'Home',
   },

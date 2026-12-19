@@ -22,11 +22,13 @@ const isSeries =
   path.startsWith(base + '/series/') || seriesKeys.some((key) => path.startsWith(base + '/' + key + '/'));
 const isAbout = path === base + '/about/' || path === base + '/about';
 
-// 语言切换：保留当前页在另一语言下的等价路径
-const inner = path.startsWith(SITE.base + '/en')
-  ? path.slice((SITE.base + '/en').length)
-  : path.slice(SITE.base.length);
-const altPath = (lang === 'en' ? SITE.base : SITE.base + '/en') + (inner || '/');
+// 语言切换：保留当前页在另一语言下的等价路径；404 页没有镜像路由，回到另一语言首页
+const inner =
+  path === SITE.base + '/en' || path.startsWith(SITE.base + '/en/')
+    ? path.slice((SITE.base + '/en').length)
+    : path.slice(SITE.base.length);
+const isNotFound = inner === '/404.html' || inner === '/404/' || inner === '/404';
+const altPath = (lang === 'en' ? SITE.base : SITE.base + '/en') + (isNotFound ? '/' : inner || '/');
 ---
 
 <header class="site-header">

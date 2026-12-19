@@ -31,6 +31,7 @@ const localized = z.object({
   heroDesc: z.string().optional(),
   cta: z.string().optional(),
   /** 封面图注 */
+  cover: z.string().optional(),
   figLabel: z.string().optional(),
   figRange: z.string().optional(),
   /** 允许 {chapters} {words} {minutes} {sources} {written} 占位符 */

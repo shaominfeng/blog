@@ -6,6 +6,7 @@ readingTime: 19
 tags: ["Agentic Coding", "AI workflow", "engineering practice"]
 topic: "agent"
 date: "2026-06-26"
+cover: "/og-agentic-coding.png"
 ---
 
 > AI used to be a tool I opened to use. Now it's a colleague that keeps running inside my workflow.
@@ -28,13 +29,13 @@ It started before I sat down: scan email, scan team messages, scan the ticket sy
 
 The most valuable thing about this table isn't that it lists the messages. It's that it does the first round of triage for me: what needs handling now, what I only need to know, what I don't need to look at at all.
 
-There's nothing mysterious behind it. I just pinned down a task that fires once a day at 9. The machine boots, `/daily-brief` runs itself. Which sources it reads, what rules it sorts by, what counts as noise — all of that lives in a config file. The first 20 minutes after boot used to go into paging through every system. Now those 20 minutes collapse into one read, and it starts from judgement, not from raw information.
+There's nothing mysterious behind it. I just pinned down a task that fires once a day at 9. The machine boots, `/daily-brief` runs itself. Which sources it reads, what rules it sorts by, what counts as noise — all of that lives in a config file. The first 20 minutes after boot used to go into paging through every system. Now those 20 minutes collapse into one read, and it starts from judgment, not from raw information.
 
 **The value of automation isn't that I know more. It's that I decide what to do first, faster.**
 
 The first version was bad, of course. It treated automated notifications as customer messages, and flagged a routine announcement as needing a reply. I tuned the triage rules one at a time: which senders go on the allowlist, which keywords get collapsed, which ticket state changes are worth waking me. There's no set-and-forget here, only continuous tuning.
 
-But the direction is right: **turn information into judgement first, then put the human into the work.**
+But the direction is right: **turn information into judgment first, then put the human into the work.**
 
 ## 09:25 · Two cases launched at once
 
@@ -44,7 +45,7 @@ One is customer ticket #107487, a config check. The other is #104828, a deeper p
 
 This time I dispatched both at once.
 
-Each `/case-brief` runs the same set of actions: pull the ticket history, identify the customer and product line, go query the database, the logs and the code on its own, stitch the scattered pieces into one analysis doc in Chinese, and end with a few candidate directions. It isn't "summarise the ticket". It prepares the context for me first.
+Each `/case-brief` runs the same set of actions: pull the ticket history, identify the customer and product line, go query the database, the logs and the code on its own, stitch the scattered pieces into one analysis doc in Chinese, and end with a few candidate directions. It isn't "summarize the ticket". It prepares the context for me first.
 
 Both tasks run in parallel. I don't babysit either one.
 
@@ -61,7 +62,7 @@ To use an analogy: the first is asking a colleague who knows the domain. The sec
   <figcaption>From 09:25 to 09:50 all three lanes are full at once: I'm talking to people while two case analyses run in the background. The amber area is several things running at the same moment.</figcaption>
 </figure>
 
-In this chart, blue is AI working, green is me working, grey is me reading or waiting.
+In this chart, blue is AI working, green is me working, gray is me reading or waiting.
 
 Slice vertically through the 25 minutes from 09:25 to 09:50 and all three lanes are filled: two case analyses running, me talking to the customer and the team. That's where "one person doing the work of N" actually comes from — not because I literally split into three people, but because I overlapped time that used to be spent waiting on itself.
 
@@ -93,7 +94,7 @@ Close to lunch I had a development task on my hands. After sizing it up, I judge
 
 Before leaving I spent five minutes writing the brief:
 
-- **Goal**: what behaviour changes once it's done;
+- **Goal**: what behavior changes once it's done;
 - **Scope**: which files, which layer, and what not to touch;
 - **Acceptance**: which tests must pass, how edge cases are handled;
 - **Constraints**: don't change public interfaces, don't add dependencies, stop and ask me when something is unclear.
@@ -106,7 +107,7 @@ With the earlier concurrency I was still at my desk. This time it's different �
 
 For an individual that means lunch, commute, meetings — the hours away from the desk — no longer equal zero output by default. For a team it means one person's output starts to decouple from their online hours. That's a big shift, and it has a precondition: the task has to be defined clearly.
 
-I've run the counter-example. Once I tossed off a single line — "optimise this module" — and it rewrote a large swath of it, in a direction I didn't want. That wasn't an AI problem. It was mine: I never said whether "optimise" meant performance, readability, or less duplication. **A vague task doesn't get clearer because you hand it to an AI. It just defers the rework to the moment you notice.**
+I've run the counter-example. Once I tossed off a single line — "optimize this module" — and it rewrote a large swath of it, in a direction I didn't want. That wasn't an AI problem. It was mine: I never said whether "optimize" meant performance, readability, or less duplication. **A vague task doesn't get clearer because you hand it to an AI. It just defers the rework to the moment you notice.**
 
 ## 14:00 · I'm out, the process keeps running
 
@@ -129,7 +130,7 @@ But a scheduled job isn't "set a cron and you're done". For it to survive inside
 - **Noise budget**: past a few items per push, nobody reads it. Better to under-report than to false-alarm;
 - **Versioned rules**: the rule file lives in git, so what changed and why can always be rolled back.
 
-The genuinely hard part of automation was never hiding the button. It's **writing the judgement rules down and maintaining them.**
+The genuinely hard part of automation was never hiding the button. It's **writing the judgment rules down and maintaining them.**
 
 ## 15:00 · From doing the work to running it
 
@@ -146,7 +147,7 @@ What the person watching team progress fears most is a case stuck in a corner th
 ## 15:30 · A security email becomes a PR
 
 <figure>
-  <img src="/blog/images/agentic-security-fix.svg" alt="Closed loop from a security alert in the morning brief to a PR: the brief surfaces the Critical, debug analyses the root cause, I review, dev-init opens a dev ticket, AI fixes, dev-complete raises the PR" loading="lazy" />
+  <img src="/blog/images/agentic-security-fix.svg" alt="Closed loop from a security alert in the morning brief to a PR: the brief surfaces the Critical, debug analyzes the root cause, I review, dev-init opens a dev ticket, AI fixes, dev-complete raises the PR" loading="lazy" />
   <figcaption>Only one cell in the whole chain is green: my review. Everything else is pushed forward by the brief, debug and the dev flow.</figcaption>
 </figure>
 
@@ -164,7 +165,7 @@ But a few things I didn't hand to AI, and shouldn't:
 
 Moving the credential into secrets is step one. A real security fix also handles the time window in which it was already exposed, plaintext that may still be sitting in logs, and a lateral sweep for the same pattern elsewhere. AI can speed those actions up. It can't take on the responsibility of confirming it's actually safe.
 
-That's where I stay wary of the "AI colleague" metaphor: it can execute, it can analyse, it can propose. It doesn't carry consequences. **Responsibility stays with the human, so the key checkpoints still need a human.**
+That's where I stay wary of the "AI colleague" metaphor: it can execute, it can analyze, it can propose. It doesn't carry consequences. **Responsibility stays with the human, so the key checkpoints still need a human.**
 
 ## 16:30 · Cases launched in the morning close in the afternoon
 
@@ -237,13 +238,13 @@ But I don't want to describe this as an AI working 7×24 without pause. In a rea
 
 | Layer | What it actually does | My role |
 | --- | --- | --- |
-| Organising information · secretary | The brief gathers email, messages and tickets, tells me what to look at; the EOD hands unclosed items to tomorrow | Set priority |
+| Organizing information · secretary | The brief gathers email, messages and tickets, tells me what to look at; the EOD hands unclosed items to tomorrow | Set priority |
 | Taking over repetitive work · assistant engineer | Pull tickets, check multi-region config, open tickets, run standard flows, write docs back | Define the standard |
 | Working hard problems with me · pair engineer | Reproduce, locate, verify, with discipline; on complex cases I point at leads and it digs | Point the direction, accept the result |
 | Running the flow for me · executor that takes over | debug → dev-init opens ticket and branch → fix → dev-complete raises the PR | Review |
 | Watching when I'm not there · on-duty operator | Scheduled patrol, alerts on stalls and status changes, no initiation from me | Set the rules, handle exceptions |
 
-These five layers aren't parallel. They form a progression: from "help me sort", to "do it for me", to "do it without being told". The further along, the more execution I hand over — and the sharper the judgement I keep has to be.
+These five layers aren't parallel. They form a progression: from "help me sort", to "do it for me", to "do it without being told". The further along, the more execution I hand over — and the sharper the judgment I keep has to be.
 
 ## The measure: how much unnecessary work it took off my hands
 
@@ -253,7 +254,7 @@ AI is embedded in the flow: it runs while I work, keeps running while I'm in a m
 
 So the measure for this workflow isn't how many lines of code it wrote for me. It's this:
 
-> How much of the work that never needed a human did it remove — and how much human attention did that give back to the steps that actually require judgement.
+> How much of the work that never needed a human did it remove — and how much human attention did that give back to the steps that actually require judgment.
 
 By that measure, the most valuable thing in this day wasn't the PR, and wasn't the analysis doc. It was a few very small things: not paging through five systems at boot; not watching a progress bar while waiting; not rebuilding context after a meeting; not holding "who do I chase tomorrow" in my head at night.
 

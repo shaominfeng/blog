@@ -3,15 +3,15 @@ kind: chapters
 topic: "evolution"
 status: finished
 order: 1
-cover: "/images/evolution-ai-capability.webp"
+cover: "/images/evolution-ai-capability.svg"
 start: "2022.11"
 end: "2026.01"
 written: "2026.01.27 — 2026.02.24"
-updated: "2026.02.24"
-sources: 17
+updated: "2026.12.19"
+sources: 12
 license: "CC BY-NC-SA 4.0"
 published: "2026-01-27"
-modified: "2026-02-24"
+modified: "2026-12-19"
 parts:
   - key: prologue
     zh: 序章
@@ -38,7 +38,7 @@ zh:
   label: 系列 01
   title: 从对话到协作
   subtitle: AI 大模型三年演进全记录
-  description: 2022.11—2026.01，AI 大模型三年演进全记录。14 章、约 1.8 万字，从时间线、技术架构与企业实践三个视角，理解 AI 如何从对话走向协作。
+  description: 2022.11—2026.01，AI 大模型三年演进全记录。14 章、约 1.5 万字，从时间线、技术架构与企业实践三个视角，理解 AI 如何从对话走向协作。
   kicker: 研究笔记 · 2022.11 — 2026.01
   heroTitle: 从对话
   heroAccent: 到协作
@@ -90,6 +90,7 @@ zh:
     - 文中观点为个人观察，不代表任职机构。欢迎指出事实错误，或补充你的一线经验。
 en:
   label: Series 01
+  cover: "/images/evolution-ai-capability-en.svg"
   title: From Conversation to Collaboration
   subtitle: Three years of LLM evolution, 2022—2026
   description: Fourteen chapters on how large language models moved from conversation to collaboration — the timeline, the architecture, and what it takes to ship in an enterprise.
@@ -140,7 +141,7 @@ en:
       label: official announcements and public sources
   about:
     - "This is the first series in the collection: an AI evolution notebook written for engineers. It does not try to cover every model. It tries to answer three questions — why a technology appeared, what it solved, and what new problem it left behind."
-    - The writing uses the Claude / Anthropic ecosystem as its main observation window while covering key progress from OpenAI, Google and DeepSeek. The enterprise section comes from building real platforms, sanitised down to the methods that transfer.
+    - The writing uses the Claude / Anthropic ecosystem as its main observation window while covering key progress from OpenAI, Google and DeepSeek. The enterprise section comes from building real platforms, sanitized down to the methods that transfer.
     - Views here are personal and do not represent my employer. Corrections on facts, or notes from your own frontline experience, are welcome.
 ---
 

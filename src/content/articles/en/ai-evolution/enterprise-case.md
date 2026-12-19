@@ -1,46 +1,44 @@
 ---
-title: "A Corporate AI Platform, 2023–2026"
-subtitle: "From POC to 4000+ users"
-description: "One corporate AI platform from POC to 4000+ users: fast follow, private models, incremental evolution, and cost governance add up to a rollout path worth reusing."
+title: "History of an Enterprise AI Platform (2023–2026)"
+subtitle: "From POC to 4,000+ users"
+description: "An internal AI platform grows from proof of concept to 4,000+ users: fast follow-through, private models, staged rollout, and cost governance add up to a reusable playbook."
 part: "practice"
 order: 12
-readingTime: 1
+readingTime: 3
 date: "2026-01-29"
+updated: "2026-12-19"
 tags: []
 ---
 
-> How the AI platform at my company actually evolved
+> The earlier chapters tracked industry-wide shifts. This chapter puts them inside one internal enterprise platform to see which conclusions survive real deployment.
 
-## Project Overview
+*Note: company names, internal product names, and exact dollar figures are omitted; only milestones and transferable practices remain.*
 
-This is an internal AI service platform at my company. It ran from a POC in 2023 to maturity in 2026, and passed through every stage of the AI technology curve along the way.
+## Background
 
-## Core Milestones
+Started in early 2023 as a proof of concept, this internal AI platform grew over three years into routine infrastructure serving more than 4,000 employees — living through every phase covered earlier: chat, long context, reasoning, agents, and collaboration.
 
-### 2023: Infrastructure Build-Out
-- **2023.02** - Project starts as a POC
-- **2023.04** - API Gateway v1.0 goes live
+## Key milestones
 
-### 2024: Service Layer and Opening Up
-- **2024.04** - Portal opens, 4000+ users
-- **2024.06.20** - AI Endpoint goes live
-- **2024.07** - Private model v1, first integration
-- **2024.09** - Private model v2 (2.5x performance)
-- **2024.10** - OIDC platform support
+| Phase | Date | Milestone | Problem solved |
+| --- | --- | --- | --- |
+| Foundation | 2023.02 | POC kicked off | Validate internal LLM use cases |
+| | 2023.04 | API Gateway v1.0 launched | Unify auth, routing, and entry point |
+| Service & scale | 2024.04 | Portal opened to 4,000+ users | Move from pilot users to company-wide access |
+| | 2024.06 | AI Endpoint shipped | Standard model APIs for internal apps |
+| | 2024.07 | Private model v1 integrated | Support sensitive internal workloads |
+| | 2024.09 | Private model v2 (+2.5× throughput) | Improve latency and concurrency |
+| | 2024.10 | OIDC SSO support | Align with enterprise identity and permissions |
+| Ecosystem & cost | 2025.02 | DeepSeek-R1 integrated (17 days after launch) | Add a strong open-weight reasoning option |
+| | 2025.06 | Dify deployed to production | Lower the barrier for teams building workflows |
+| | 2025.11 | Playground MCP (OpenWebUI + MCP) | Controlled sandbox for tool integrations |
+| | 2025.12 | Enterprise subscription model | Bring unpredictable usage spend into budget |
+| ROI check | 2026.01 | Skills ROI validated (10–15 hrs/week saved) | Confirm payoff of reusable workflow packs |
 
-### 2025: Ecosystem and Cost Optimization
-- **2025.02.06** - DeepSeek-R1 integrated fast (17 days after release)
-- **2025.06.19** - Dify in production
-- **2025.11** - Playground MCP (OpenWebUI+MCP)
-- **2025.12** - Enterprise subscription (costs under control)
+## Five lessons that held up in practice
 
-### 2026: Practice Validated
-- **2026.01** - Skills ROI validated (10-15 hours saved per week)
-
-## Key Takeaways
-
-1. **Fast follow**: new tech ships → integrated within 1-2 weeks (vs. 3-6 months industry-wide)
-2. **Own models**: private models, data privacy under our control
-3. **Incremental evolution**: 2023 infrastructure → 2024 services → 2025 ecosystem → 2026 practice
-4. **Technical validation**: Skills spread faster than MCP (20+ vs 10+), which confirms what this series argues
-5. **Cost management**: from early cost lessons to a subscription model, a complete management system
+1. **A clean gateway layer is what buys fast follow-through.** Building a unified API Gateway in 2023 meant later additions — private model upgrades and DeepSeek-R1 — landed in two to three weeks instead of the typical 3–6 month integration cycle.
+2. **Private and public models run side by side.** Sensitive data stays on private models; general and complex reasoning tasks route to frontier APIs. It balances governance with capability instead of forcing an all-or-nothing choice.
+3. **Staged evolution beats big-bang design.** 2023 built the foundation, 2024 turned it into a service, 2025 added ecosystem tooling and cost controls, and 2026 measured workflow ROI. Each year tackled the actual bottleneck in front of the team.
+4. **Internally, Skills spread faster than MCP.** Teams shipped more Skills (20+) than MCP integrations (10+). Most internal work wasn't blocked by missing connections — it was blocked by unwritten tribal knowledge and review habits.
+5. **Start cost governance early.** Moving from open-ended pay-as-you-go experiments to enterprise subscriptions and model tiering made the platform sustainable. Scale never hinges on demos alone; it hinges on whether the bill stays predictable.

@@ -1,5 +1,5 @@
 ---
-title: "AI coding cost optimisation: looking beyond unit price to cost per task"
+title: "AI coding cost optimization: looking beyond unit price to cost per task"
 subtitle: "A real $1,412.92 bill, opened up over three months"
 description: "Opening the Q3 2026 coding agent ledger: daily spend fell from $47.56 to $2.21, and 89% of that drop came from model mix. Caching and usage played a smaller role than expected. Includes a reusable cost formula and a practical checklist."
 readingTime: 17
@@ -10,7 +10,7 @@ updated: "2026-10-26"
 cover: "/og-ai-coding-cost.png"
 ---
 
-> The classic mistake in cost cutting is optimising the price sheet instead of the bill.
+> The classic mistake in cost cutting is optimizing the price sheet instead of the bill.
 
 Three numbers first:
 
@@ -52,7 +52,7 @@ Split the drop into two factors:
 
 In plain terms: **the same amount of work cost 9× more at July's rate.** I didn't get more industrious. I didn't suddenly use less AI. The structure changed, so the bill changed.
 
-Which also explains why "optimise the cache" looks right and delivers little — it moves the **discount** on the rate, never the **base**. The base is set by which model you point at which job.
+Which also explains why "optimize the cache" looks right and delivers little — it moves the **discount** on the rate, never the **base**. The base is set by which model you point at which job.
 
 ## 3. No harness is inherently expensive; the model it carries decides
 
@@ -103,7 +103,7 @@ The New Stack rounded up three independent benchmarks. The conclusion is more ex
 - **The "startup tax" is the main cause.** Before doing any work, a harness has to send its own system prompt, tool descriptions and environment notes. Aider architect: about **700 tokens**. OpenClaw: about **26,000 tokens**. Run 15 turns on a 26K noise floor and ≈ 390K input tokens go into scaffolding.
 - **Predicting token consumption with "startup tax × turns" gives R² = 0.99** — a better explanation of cost than "which model you picked".
 
-This one changed my behaviour most: **turns are the multiplier, the noise floor is the coefficient.** Stating the requirement and the constraints once beats ten rounds of small probes. Cutting MCP tools you don't use beats agonising over a cheaper model tier.
+This one changed my behavior most: **turns are the multiplier, the noise floor is the coefficient.** Stating the requirement and the constraints once beats ten rounds of small probes. Cutting MCP tools you don't use beats agonizing over a cheaper model tier.
 
 ### 4.3 Fixed model, harness varied: 17 points of pass rate, 17× of cost
 
@@ -249,7 +249,7 @@ One more useful number in the Databricks benchmark: of an engineer's daily tasks
 | Medium | ~60% | Day-to-day features, bug fixes, code review, batch jobs | B (glm / kimi / Sonnet) |
 | High | ~15% | Architecture design, cross-module refactors, hard debugging | C (Opus tier / frontier tier) |
 
-**Defaulting to the most expensive model means 85% of tasks subsidise the 15%.**
+**Defaulting to the most expensive model means 85% of tasks subsidize the 15%.**
 
 For this to actually land, **switching models has to be cheap**. If a switch means editing config, opening a new terminal, changing a profile, you will never switch, and everything ends up on the most expensive tier. My setup is one CLI plus a few shell aliases (`cc glm`, `cc kimi`, `cc fast`). One line to change tier.
 
@@ -297,7 +297,7 @@ One more layer of bias comes from the attribution itself: **the attribution is m
 
 ## Appendix: what the model routing suffixes mean
 
-Gateway model names often end with a suffix — `-anthropic`, `-aws`, `-azure`, `-gcp`. **The suffix is the hosting route, not a version number.** The same model can sit on several hosting providers; different suffix = different physical backend = potentially different price, cache behaviour and available capabilities.
+Gateway model names often end with a suffix — `-anthropic`, `-aws`, `-azure`, `-gcp`. **The suffix is the hosting route, not a version number.** The same model can sit on several hosting providers; different suffix = different physical backend = potentially different price, cache behavior and available capabilities.
 
 | Suffix | Host |
 | --- | --- |

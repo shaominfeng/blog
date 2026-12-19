@@ -1,13 +1,23 @@
 [
   {
+    "date": "2026-12-19",
+    "zh": "全站编辑与视觉修整：重绘三张系列核心架构/封面 SVG（中英双语），重构《从对话到协作》偏笔记体章节，统一英文拼写为美式英语，补齐英文 RSS 与参考资料，并完成运维篇内部名称脱敏。",
+    "en": "Site-wide editorial pass: redrew three core series diagrams and covers as bilingual SVGs, reworked note-style chapters in the AI evolution series, standardized English copy to US spelling, added an English RSS feed and references section, and anonymized internal names in the ops essay."
+  },
+  {
+    "date": "2026-10-29",
+    "zh": "新增单篇《RD 的运维副业：从 Redis 到全线监控的摸索记》，记录如何用 Agent 把 5 个站点的 39 个 dashboard 做成巡检工具。",
+    "en": "New essay: An RD's side quest into ops — turning 39 dashboards across 5 sites into an inspection tool with an agent."
+  },
+  {
     "date": "2026-10-27",
     "zh": "英文版上线，覆盖全部文章；中文仍是原文。",
     "en": "English editions added for the whole collection; Chinese remains the original."
   },
   {
     "date": "2026-10-26",
-    "zh": "新增单篇《AI 编码成本优化：别只盯单价，盯单任务成本》，把三个月的用量账本与成本公式放在一起。",
-    "en": "New essay: AI coding cost optimisation — three months of usage data with the cost formula."
+    "zh": "新增单篇《AI 编码成本优化：比起单价，更值得看单任务成本》，把三个月的用量账本与成本公式放在一起。",
+    "en": "New essay: AI coding cost optimization — three months of usage data with the cost formula."
   },
   {
     "date": "2026-10-25",
@@ -27,7 +37,7 @@
   {
     "date": "2026-02-24",
     "zh": "《从对话到协作》模块化重构，新增餐厅类比导读与双轨对照。",
-    "en": "The series was modularised; the restaurant analogy primer and dual-track comparison were added."
+    "en": "The series was modularized; the restaurant analogy primer and dual-track comparison were added."
   },
   {
     "date": "2026-01-27",

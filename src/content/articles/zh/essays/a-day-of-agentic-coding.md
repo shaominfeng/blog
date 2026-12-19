@@ -6,6 +6,7 @@ readingTime: 19
 tags: ["Agentic Coding", "AI 工作流", "工程实践"]
 topic: "agent"
 date: "2026-06-26"
+cover: "/og-agentic-coding.png"
 ---
 
 > 过去 AI 是我「打开来用」的工具；现在它是我工作流里「一直在跑」的同事。

@@ -1,204 +1,63 @@
 ---
 title: "The Context Revolution: From 4K to 2M"
-subtitle: "After 500x growth, cost becomes the next question"
-description: "500x in three years. Long context solved forgetting, and pushed cost, latency, and information noise to a new order of magnitude — which is what produced three optimization paths: cache, compression, retrieval."
+subtitle: "After a 500× jump, cost became the next test"
+description: "Five hundred times larger in three years. Long context cured forgetting, pushed cost, latency, and noise to a new scale, and forced caching, compaction, and retrieval to the center."
 part: "deep-dive"
 order: 7
-readingTime: 3
+readingTime: 4
 date: "2026-01-29"
+updated: "2026-12-19"
 tags: ["Deep dive"]
 ---
 
-> This chapter: exponential context growth, what it fixed, what still hurts, the current fixes, where it goes next.
+> In three years, flagship context windows expanded from 4K to 2M — a 500× jump. Forgetting eased, and the bill, latency, and signal-to-noise ratio immediately moved to the front.
 
-> **Restaurant analogy, short version**: the context window is the size of the table and the memory of the head chef.
-> From 4K — a small table that holds 4 plates — to 2M, a banquet hall that holds 2,000.
-> Then the bill arrives: bigger table, higher rent (cost); longer walk for the waiters (latency); harder for the customer to find the dish they want (information noise).
-> Full version: [the restaurant analogy](/blog/en/ai-evolution/restaurant-analogy/#the-performance-techniques-mapped)
+Following the [restaurant analogy from Chapter 2](/blog/en/ai-evolution/restaurant-analogy/#the-performance-techniques-mapped): the context window is the size of the table. A tiny table cannot hold the whole meal; a banquet hall raises the rent (cost), lengthens the walk from the kitchen (latency), and makes it harder to find the dish you actually want (noise).
 
----
+## Three years of expansion: 4K to 2M
 
-## Exponential growth in context length
+| Date | Representative model | Context window | Multiple vs 4K | Milestone |
+| --- | --- | --- | --- | --- |
+| 2022.11 | GPT-3.5 | 4K | 1× | Start of the ChatGPT era; only a few pages fit |
+| 2023.03 | GPT-4 | 8K → 32K | 2–8× | Multimodal leap; long text still pricey |
+| 2023.07 | Claude 2 | 100K | 25× | Long context becomes practical for full reports |
+| 2024.03 | Claude 3 | 200K | 50× | 200K settles in as flagship baseline |
+| 2024.06 | Gemini 1.5 | 1M | 250× | First million-token window |
+| 2025.09 | Claude Sonnet 4.5 | 1M | 250× | Million-token windows reach everyday engineering tools |
+| 2025.11 | Gemini 3 | 2M | 500× | Multi-repo and large-corpus analysis |
 
-### The full timeline
+## What long context actually solved
 
-| Date | Model | Context length | Growth | Milestone | Cost impact |
-|------|------|-----------|---------|-----------|---------|
-| 2022.11 | GPT-3.5 | 4K | baseline | The ChatGPT era opens | $0.012 |
-| 2023.03 | GPT-4 | 8K → 32K | 2-8x | Multimodal breakthrough | $0.06-0.24 |
-| 2023.07 | Claude 2 | 100K | 25x | **The year of long documents** | $3.00 |
-| 2024.03 | Claude 3 | 200K | 50x | Twice the context | $6.00 |
-| 2024.06 | Gemini 1.5 | 1M | 250x | First million-token context | $7.50 |
-| 2025.10 | Claude Sonnet 4.5 | 1M | 250x | A million tokens goes mainstream | $3.00 |
-| 2025.11 | Gemini 3 | 2M | 500x | **Current record** | $15.00 |
+1. **Multi-turn conversations stopped losing the plot**: instead of forgetting constraints after ten turns, models can hold full task background reliably.
+2. **Whole documents and codebases fit at once**: teams moved from pasting single snippets to reasoning across interconnected modules and full specs.
+3. **Long-running task state persists**: during multi-step debugging or refactoring, users no longer need to repeat context on every turn.
 
-**The rate**: three years, 4K to 2M — a **500x** increase.
+## The new bottlenecks: cost, latency, and noise
 
----
+Bigger windows didn't eliminate limits; they swapped “does it fit?” for “can we afford it, and will it find the needle?”
 
-## What did long context actually fix?
+- **Linear cost pressure**: even as unit prices drop, filling a giant window uncached stays expensive. At $3/M input, a single uncached 1M-token request costs $3; the same task scoped to 10K tokens costs $0.03 — a 100× gap.
+- **Slower time to first token**: jumping from 10K to 1M–2M pushes initial latency from 1–2 seconds into the teens or twenties, hurting interactive workflows.
+- **Noise dilutes attention**: when 800K of stale history and raw tool output sit in the window, the 5K of active task constraints can get buried and missed.
 
-### 1. Forgetting across turns (solved)
+## Three core optimization paths
 
-```
-Short-context era (4K):
-User: "Analyze this code for me"
-AI: [analyzes]
-User: "Can that function be optimized?"
-AI: "Which function?" ✗ - the earlier turns are already gone
+In practice, strong engineering teams never dump everything into the window. They combine three techniques:
 
-Long-context era (1M):
-The model holds the whole session history, the conversation just flows ✓
-```
+### 1. Prompt Caching
 
-### 2. Long-document understanding (solved)
+Cache static prefixes — system prompts and tool definitions. Subsequent cache hits typically cost 0.1× of fresh input and cut prefill latency sharply. The catch is TTL (commonly 5 minutes) and cache invalidation whenever you switch models or edit global instructions mid-session.
 
-- **4K era** - 2-3 pages of a document, that is the ceiling
-- **100K era** - a 300-page book
-- **1M era** - an entire codebase (100,000 lines)
-- **2M era** - several related projects at once
+### 2. Auto-Compact
 
-### 3. Tracking complex tasks (solved)
+When a long session approaches its threshold, keep system instructions, current task constraints, and recent turns intact while summarizing older dialogue and bulky tool output. It trades a bit of fine detail for lower per-turn cost and sharper focus.
 
-- **Short context** - you keep having to remind the model what it is working on
-- **Long context** - it holds the whole development process and keeps state on its own
+### 3. RAG and on-demand Skills
 
----
+Retrieve instead of stuffing: pull the 5–10 relevant files rather than an entire repo. For instructions and tooling, keep only short metadata resident and load the full body on demand. Compared with leaving dozens of tool schemas always on (which easily adds tens of thousands of tokens per turn in real sessions), progressive loading strips out most dead weight.
 
-## But context engineering still hurts
+## Next: from window size to context precision
 
-### Pain point 1: cost grows linearly
+The arms race over raw window length is cooling. The question engineers actually care about now is: **inside a fixed budget, what deserves to be in this turn's context?**
 
-```
-Claude Sonnet 4.5 pricing:
-- Input: $3 / 1M tokens
-- Output: $15 / 1M tokens
-
-At full load (1M context):
-- Input cost per request: $3
-- Generate 5K output: $0.075
-- Total: $3.075
-
-vs short context (10K):
-- Input cost: $0.03
-- A 100x difference
-```
-
-### Pain point 2: latency
-
-```
-Context length → time to first response
-- 10K tokens → 1-2 s
-- 100K tokens → 3-5 s
-- 1M tokens → 8-15 s
-- 2M tokens → 20-30 s
-```
-
-20-30 seconds to first token is not acceptable in an interactive product.
-
-### Pain point 3: information noise and attention dilution
-
-```
-Context layout:
-[system prompt 3K] → necessary
-[history 800K] → mostly irrelevant
-[current task 5K] → the part that matters
-[tool definitions 50K] → partly needed
-
-The model has to find the relevant bit inside 800K of history → hard
-```
-
----
-
-## What people do about it (2025-2026)
-
-### 1. Auto-Compact
-
-```typescript
-// How Claude Code does it
-if (contextTokens > 900K) {
-  // Keep:
-  - system prompt (required)
-  - last 20 turns (critical)
-  - current task context (core)
-  - important tool definitions (curated)
-
-  // Compress:
-  - old turns → summary (50K down to 2K)
-  - old code → key parts
-  - tool output → important results
-}
-
-// Result:
-- keeps context relevant
-- 50-70% fewer tokens
-- some information loss (acceptable)
-```
-
-### 2. Prompt Caching
-
-```
-Mechanism:
-- cache the static parts: system prompt, tool definitions
-- later requests only carry what changed
-
-Cost:
-- cache hit: $0.30 / 1M tokens (10x cheaper)
-- latency: ~90% of processing time saved
-
-Limits:
-- cache lives 5 minutes
-- static content only
-```
-
-### 3. RAG (retrieval-augmented generation)
-
-```
-The old way:
-stuff the entire codebase into context → 1M tokens
-
-RAG:
-1. user question → vector search over the code
-2. load only the 5-10 relevant files → 50K tokens
-3. generate the answer
-
-Saves 95% of tokens ✓
-More precise: better-targeted context ✓
-```
-
-### 4. Loading Skills on demand
-
-```
-Old way: load every MCP tool → 550K tokens
-Skills: load metadata only → 10K tokens
-
-On demand:
-- user mentions code review → load the code-review skill
-- deployment never comes up → the deployment skill never loads
-
-Saves 98% of tokens ✓
-```
-
----
-
-## Where this goes: the next generation of context management
-
-### Short term (2026-2027)
-
-- ✓ Smart compression algorithms go mainstream
-- ✓ Tiered context storage
-- ✓ Real-time relevance scoring
-
-### Medium term (2027-2028)
-
-- Unlimited context (retrieval in real time)
-- Context quality > context length
-- Automatic context optimization
-
-### Long term (2028+)
-
-- Nobody competes on length anymore
-- Intelligent memory management becomes table stakes
-- Context cost approaches zero
-
----
+Moving from “how big” to “how clean” is what turns context management from a parameter race back into real software engineering.

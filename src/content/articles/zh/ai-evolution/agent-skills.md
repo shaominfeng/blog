@@ -6,314 +6,75 @@ part: "deep-dive"
 order: 10
 readingTime: 4
 date: "2026-01-29"
+updated: "2026-12-19"
 tags: ["深度"]
 ---
 
-> 本章内容：Skills 诞生背景、核心问题、开放标准、生态爆发、Skills vs MCP 终极对比
+> MCP 解决了「能连上什么」，Agent Skills 解决的是「连上之后，怎么把这件事做对」。
 
-> **餐厅类比提示**：如果说 MCP 是「采购系统」（能拿到食材），那 Skills 就是「菜谱宝典」（知道怎么做菜）。
-> 有食材但不会做 = 浪费；会做菜但没食材 = 暂时做不了。但统计显示，80% 的任务只需菜谱（Skills），20% 才需要采购（MCP）。
-> 详见 [餐厅类比完整版](/blog/ai-evolution/restaurant-analogy/#mcp-vs-skills-深度对比)
+2025 年 10 月 16 日，Anthropic 发布了 [Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)。它最核心的判断并不是「模型还不够聪明」，而是一个架构问题：随着 Agent 能力变强，我们缺少一种可组合、可扩展、可移植的方式，把团队的领域知识与操作流程装进去。
 
----
+如果沿用 [第 2 章的餐厅类比](/blog/ai-evolution/restaurant-analogy/#mcp-vs-skills-深度对比)：MCP 是采购系统，负责拿到外部食材；Skills 是菜谱宝典，负责把标准做法固定下来。
 
-## Skills 诞生：架构问题而非智能问题
+## Skills 补上了哪三块短板
 
-**2025 年 10 月 16 日**，Anthropic 发布 [Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)。
+### 1. 有工具，但不知道团队怎么做
 
-### 核心洞察
+在只有工具协议的时候，一个 Agent 可以同时接上 GitHub、数据库和消息工具，但接到「帮我做一次 Code Review」时，它依然不知道：先看 PR 描述还是先看 diff？测试覆盖率怎么卡？哪些风格问题需要拦下来？什么时候可以 approve？
 
-> **Anthropic 工程博客原文**：
-> 「随着 agents 变得更强大，我们需要更可组合、可扩展、可移植的方式为它们装备领域专业知识。**这不主要是模型智能问题，而是架构问题** - agents 缺乏结构化的方式来存储、检索和重用过程知识。」
-
----
-
-## Skills 解决的三大核心问题
-
-### 问题 1：AI 有工具但不会用
-
-**MCP 时代的困境（2024 年）**：
-
-```typescript
-const agent = new Agent({
-  tools: [github, database, slack] // ✓ 有能力
-});
-
-用户: "帮我做code review"
-
-AI的困惑：
-✗ 应该先看什么？PR描述还是代码？
-✗ 审查顺序是什么？
-✗ 公司的审查标准是什么？
-✗ 如何写review comments？
-✗ 何时approve？
-
-→ 结果：AI有刀但不会切菜
-```
-
-**Skills 的解决方案**：
+Skills 把这些原本靠人脑口口相传的规则写进结构化的指令包里——触发描述、执行步骤、团队规范与验收标准都有固定位置：
 
 ```markdown
-# code-review.skill.md
+# code-review/SKILL.md
 
 ## Metadata
 name: code-review
-description: Perform professional code reviews
-triggers: ["review", "PR", "pull request"]
+description: 按团队规范执行 Pull Request 代码审查
 
 ## Instructions
-1. 先读 PR 描述，理解改动目的
-2. 检查测试覆盖率
-3. 审查代码逻辑
-4. 检查安全漏洞
-5. 给出建设性反馈
-
-## Company Standards
-- 每个函数必须有单元测试
-- 不允许 console.log
-- API 需要错误处理
-
-→ 结果：AI 有刀也会切菜了 ✓
+1. 先读 PR 描述，确认改动目标与影响范围
+2. 检查测试覆盖率与关键边界用例
+3. 审查逻辑、错误处理与安全风险
+4. 区分阻塞项与建议项，给出可执行的反馈
 ```
 
----
+### 2. 工具描述常驻上下文的开销
 
-### 问题 2：Token 低效
+把几十个外部工具的完整 JSON Schema 一股脑塞进 system prompt，每一轮对话都要重复发送一遍。按我在 [《AI 编码成本优化》](/blog/essays/ai-coding-cost/) 里的实测 `/context` 输出，仅系统工具与 MCP 工具描述合计就可以占到 **72K token**（其中 MCP 工具占 35.3K），在多轮 Agent 循环里会迅速被轮数放大。
 
-**MCP 的 Token 消耗**：
+Skills 的思路不同：平时只往上下文里加载**简短元数据**（名称 + 一句话触发描述，每个通常只需一两百 token），只有命中相关任务时，才按需加载正文和参考文档。工具越多，这种「目录常驻、正文按需」的差异就越明显。
 
-```
-场景：50 个 MCP 工具加载到上下文
+### 3. 知识无法版本化、难以跨项目复用
 
-每个工具定义：
-- 工具名
-- 参数 schema (JSON Schema)
-- 描述
-- 示例
-平均每个工具：~11K tokens
+过去团队的 Prompt 散落在聊天记录、个人备忘录和不同仓库的说明文档里，既难复用，也很难评审和回滚。Skills 把流程知识做成了类似包管理器的资产：有目录结构、有版本记录、可以进 Git 做 review，也可以在团队内部共享安装，不再每次开新项目都从零调教。
 
-50 个工具 = 550K tokens
-→ 占用超过一半的 1M 上下文！
-→ 每次对话都要付费 $1.65
-```
+## 走向开放标准
 
-**Skills 的 Token 效率**：
+2025 年 12 月 18 日，Anthropic 将 Agent Skills 规范公开为[开放标准](https://siliconangle.com/2025/12/18/anthropic-makes-agent-skills-open-standard/)（MIT 许可），不再绑定单一厂商或客户端。随后几个月里，主流编码 Agent 与平台陆续兼容了这一格式。
 
-```
-场景：50 个 Skills（同样功能）
+行业之所以跟进很快，背后原因并不神秘：
 
-加载到上下文的只是：
-- Skill 元数据（名称、触发词、简短描述）
-- 平均每个 Skill：~200 tokens
+- **Token 账本倒逼**：各家都需要更省上下文的渐进式加载机制；
+- **开发者厌倦了重复配置**：同一份团队规范，没人愿意在每个工具里重写一遍；
+- **工程门槛更低**：本质上是 Markdown + 脚本 + 目录约定，比维护一套常驻服务简单得多。
 
-50 个 Skills = 10K tokens
-→ 仅占 1% 的上下文
-→ 每次对话仅$0.03
+## Skills vs MCP：核心对比
 
-Token 效率提升：98% ✓
-```
+| 维度 | MCP | Agent Skills |
+| --- | --- | --- |
+| 本质 | 连接协议 | 知识与流程封装 |
+| 回答的问题 | AI 能连什么 | AI 知道怎么做 |
+| 上下文开销 | 随工具数量显著上升，常驻 schema | 低，仅常驻简短元数据，按需加载正文 |
+| 安全边界 | 依赖外部服务端可信度，提示注入面更大 | 主要是团队内审过的文本与受控脚本 |
+| 强项 | 实时数据、外部 API 与系统集成 | 标准 SOP、审查规范、排障与写作流程 |
+| 关系 | 与 Skills 互补，而非替代 | 与 MCP 互补，而非替代 |
 
----
+## 实践中更稳的混合架构
 
-### 问题 3：无法复用和版本化
+在一个真实工程 Agent 里，通常不会二选一，而是按职责分层：
 
-**MCP 困境**：
+- **MCP（少量、受控）**：只接入确实需要实时跨系统读写的外部能力（例如工单、日志、代码托管 API），避免把用不到的 server 全部挂在全局；
+- **Skills（按需加载）**：把代码审查、发布检查、事故排查、周报汇总等高频流程沉淀成可版本化的 Skill；
+- **原生 CLI 优先**：能用 `gh`、`curl`、本地脚本解决的查询，优先走轻量的命令行工具，把 MCP 留给真正需要统一协议与权限边界的集成。
 
-```markdown
-问题：
-- Prompt 散落在各处，难以管理
-- 每个项目重新写
-- 没有版本控制
-- 团队无法共享最佳实践
-
-结果：
-- 重复造轮子
-- 知识无法积累
-- 新人上手困难
-```
-
-**Skills 生态**：
-
-```bash
-# 像npm一样安装Skills
-claude skill install code-review
-claude skill install deployment
-claude skill install security-scan
-
-# 版本化管理
-code-review@1.2.3
-deployment@2.0.1
-
-# 团队共享
-company-internal/api-design@1.0.0
-company-internal/incident-response@1.5.2
-
-→ 知识可复用、可版本化、可积累 ✓
-```
-
----
-
-## 2025.12.18：开放标准时刻
-
-### 历史性决策
-
-Anthropic 宣布将 Agent Skills 规范变成**开放标准**：
-
-1. **公开规范** - 任何人都能实现
-2. **MIT 许可** - 商业友好
-3. **跨平台兼容** - 不绑定 Claude
-
-### 行业快速采用
-
-```
-2025.12.18 - Anthropic 发布标准
-2025.12.20 - OpenAI 悄悄采用（Codex CLI）
-2025.12.22 - ChatGPT 集成 Skills 格式
-2025.12.25 - Google 宣布 Gemini 支持
-2026.01.05 - Microsoft 集成到 Copilot
-
-→ 不到 1 个月，行业统一
-```
-
-### 为什么 OpenAI 这么快就采用？
-
-1. **Token 效率** - OpenAI 也想降低成本
-2. **用户需求** - 开发者呼声很高
-3. **竞争压力** - Claude Code 太好用了
-4. **技术优势** - 确实比自己的方案好
-
----
-
-## Skills 生态爆发
-
-### Skills 市场（2026 年初）
-
-```
-官方 Skills（Anthropic 维护）：
-- code-review
-- deployment
-- security-scan
-- api-design
-- documentation
-
-社区 Skills（开源）：
-- web-scraping
-- data-analysis
-- image-processing
-- audio-transcription
-
-企业 Skills（私有）：
-- company-workflow
-- compliance-check
-- custom-integration
-```
-
-### 类似 npm 的生态
-
-```bash
-# 搜索Skills
-claude skill search "react"
-
-# 安装
-claude skill install react-best-practices
-
-# 发布自己的Skill
-claude skill publish my-workflow
-
-# 团队共享
-claude skill share company-internal/api-design
-```
-
----
-
-## Skills vs MCP：终极对比
-
-### 不是竞争，而是互补
-
-| 维度 | MCP | Agent Skills | 关系 |
-|------|-----|-------------|------|
-| **本质** | 连接能力 | 执行智慧 | 互补 |
-| **比喻** | 给 AI 一把刀 | 教 AI 如何切菜 | 都需要 |
-| **Token 消耗** | 550K（50 工具） | 10K（50 技能） | Skills 优 |
-| **安全性** | 有风险 | 相对安全 | Skills 优 |
-| **实时数据** | ✓ 擅长 | ✗ 不擅长 | MCP 优 |
-| **流程知识** | ✗ 不擅长 | ✓ 擅长 | Skills 优 |
-| **跨平台** | ✓ 设计目标 | ✓ 开放标准 | 都支持 |
-| **学习曲线** | 陡峭 | 平缓 | Skills 优 |
-
-### 混合架构最佳实践（2026）
-
-```typescript
-// 最佳组合
-const agent = new Agent({
-  // MCP：外部服务连接
-  mcp: [
-    'mcp-github', // 调用GitHub API
-    'mcp-slack', // 发送Slack消息
-    'mcp-database' // 数据库查询
-  ],
-
-  // Skills：领域知识与流程
-  skills: [
-    'code-review', // 如何审查代码
-    'deployment', // 如何部署
-    'incident-response' // 如何响应事故
-  ]
-});
-
-// 协同工作
-用户: "审查PR #123并部署到staging"
-AI:
-1. 使用code-review Skill → 知道如何审查
-2. 调用mcp-github → 获取PR内容
-3. 执行审查流程
-4. 使用deployment Skill → 知道如何部署
-5. 调用mcp-deployment → 执行部署
-6. 使用mcp-slack → 通知团队
-
-→ MCP提供能力，Skills提供智慧 ✓
-```
-
----
-
-## 核心启示
-
-### 1. 架构问题 > 智能问题
-
-模型已经足够聪明，缺的是结构化的知识管理系统。
-
-### 2. Token 效率至关重要
-
-98% 的 Token 节省不仅是成本，更是架构优势。
-
-### 3. 开放标准赢得市场
-
-OpenAI 快速采用证明：好的标准会被行业认可。
-
-### 4. MCP 和 Skills 互补
-
-不是「谁更好」，而是「各自擅长什么」。
-
----
-
-## 未来展望
-
-### 短期（2026-2027）
-
-- ✓ Skills 市场成熟（类似 npm）
-- ✓ 企业级 Skills 平台
-- ✓ 自动生成 Skills 工具
-
-### 中期（2027-2028）
-
-- AI 自动编写 Skills
-- Skills 自动优化
-- 跨 AI 模型共享
-
-### 长期（2028+）
-
-- Skills 成为 AI 的「基因」
-- 个性化 Skills 组合
-- Skills 自进化
-
----
+一句话总结：**连接解决可能性，知识解决正确性。** 把这两层拆清楚，Agent 的成本、安全性和可维护性都会好得多。

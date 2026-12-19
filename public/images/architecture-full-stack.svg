@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">用户调用大模型的五层完整架构</title>
+  <desc id="desc">从用户应用层，经过第 1 层 API Gateway、第 2 层业务服务层、第 3 层推理服务层（核心创新层），到第 4 层基础模型本身。</desc>
+  <style>
+    .bg { fill: #f7f3eb; }
+    .box { fill: #fffdf8; stroke: #c3b7a2; stroke-width: 1.5; }
+    .box-hot { fill: #fdf4ee; stroke: #cd431d; stroke-width: 2.2; }
+    .sub { fill: #fffdf8; stroke: #d9d0bf; stroke-width: 1.2; }
+    .note { fill: #f0e9dc; stroke: #c3b7a2; stroke-width: 1.2; }
+    .sans { font-family: "Inter Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+    .serif { font-family: "Instrument Serif", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ink { fill: #17140f; }
+    .ink2 { fill: #453e33; }
+    .ink3 { fill: #6f6656; }
+    .acc { fill: #cd431d; }
+    .arr { stroke: #6f6656; stroke-width: 1.6; fill: none; }
+    .arr-ret { stroke: #a53214; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#6f6656" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#a53214" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="720"/>
+  <rect x="24" y="24" width="1152" height="672" rx="4" fill="none" stroke="#d9d0bf" stroke-width="1"/>
+
+  <text class="mono acc" x="60" y="68" font-size="12" letter-spacing="2">FULL-STACK ARCHITECTURE</text>
+  <text class="serif ink" x="60" y="106" font-size="34" font-weight="600">一次模型调用背后的五层架构</text>
+
+  <!-- Layer 0: User App -->
+  <rect class="box" x="120" y="132" width="720" height="64" rx="6"/>
+  <rect x="120" y="132" width="8" height="64" rx="2" fill="#453e33"/>
+  <text class="mono ink3" x="148" y="158" font-size="11" letter-spacing="1.2">CLIENT</text>
+  <text class="sans ink" x="148" y="180" font-size="16" font-weight="600">用户应用层</text>
+  <text class="mono ink3" x="820" y="169" text-anchor="end" font-size="12.5">client.messages.create(...)</text>
+
+  <line class="arr" x1="480" y1="196" x2="480" y2="222" marker-end="url(#ar)"/>
+  <text class="mono ink3" x="494" y="213" font-size="11">HTTPS</text>
+
+  <!-- Layer 1: API Gateway -->
+  <rect class="box" x="120" y="226" width="720" height="70" rx="6"/>
+  <rect x="120" y="226" width="8" height="70" rx="2" fill="#6f6656"/>
+  <text class="mono ink3" x="148" y="252" font-size="11" letter-spacing="1.2">LAYER 01</text>
+  <text class="sans ink" x="148" y="276" font-size="16" font-weight="600">API Gateway</text>
+  <text class="sans ink2" x="340" y="266" font-size="13.5">认证鉴权 · 速率限制 · 地理路由 · 负载均衡</text>
+
+  <line class="arr" x1="480" y1="296" x2="480" y2="322" marker-end="url(#ar)"/>
+  <text class="mono ink3" x="494" y="313" font-size="11">Internal RPC</text>
+
+  <!-- Layer 2: Business Service -->
+  <rect class="box" x="120" y="326" width="720" height="82" rx="6"/>
+  <rect x="120" y="326" width="8" height="82" rx="2" fill="#8b7d65"/>
+  <text class="mono ink3" x="148" y="352" font-size="11" letter-spacing="1.2">LAYER 02</text>
+  <text class="sans ink" x="148" y="376" font-size="16" font-weight="600">业务服务层</text>
+  <text class="sans ink2" x="340" y="362" font-size="13.5">系统提示词注入 · Prompt Caching · 请求预处理</text>
+  <text class="sans ink3" x="340" y="386" font-size="13">内容安全检查 · 计量计费 · 会话状态管理</text>
+
+  <line class="arr" x1="480" y1="408" x2="480" y2="434" marker-end="url(#ar)"/>
+
+  <!-- Layer 3: Inference Serving (Highlight) -->
+  <rect class="box-hot" x="120" y="438" width="720" height="148" rx="6"/>
+  <rect x="120" y="438" width="10" height="148" rx="2" fill="#cd431d"/>
+  <text class="mono acc" x="148" y="465" font-size="11" letter-spacing="1.2">LAYER 03 · CORE DIFFERENTIATOR</text>
+  <text class="sans ink" x="148" y="490" font-size="17" font-weight="700">推理服务层（核心创新层）</text>
+
+  <rect class="sub" x="148" y="504" width="320" height="68" rx="4"/>
+  <text class="mono acc" x="162" y="524" font-size="11">ORCHESTRATION &amp; PLUGINS</text>
+  <text class="sans ink2" x="162" y="544" font-size="12.5">Skills 按需加载 · MCP 工具调用</text>
+  <text class="sans ink3" x="162" y="561" font-size="12">Memory / RAG 检索 · Web Search · 沙盒执行</text>
+
+  <rect class="sub" x="488" y="504" width="332" height="68" rx="4"/>
+  <text class="mono acc" x="502" y="524" font-size="11">INFERENCE OPTIMIZATION</text>
+  <text class="sans ink2" x="502" y="544" font-size="12.5">动态批处理 · KV-Cache 复用 · 量化加速</text>
+  <text class="sans ink3" x="502" y="561" font-size="12">思维链（CoT）编排 · GPU 调度与路由</text>
+
+  <line class="arr" x1="480" y1="586" x2="480" y2="612" marker-end="url(#ar)"/>
+
+  <!-- Layer 4: Model -->
+  <rect class="box" x="120" y="616" width="720" height="58" rx="6"/>
+  <rect x="120" y="616" width="8" height="58" rx="2" fill="#17140f"/>
+  <text class="mono ink3" x="148" y="641" font-size="11" letter-spacing="1.2">LAYER 04</text>
+  <text class="sans ink" x="148" y="661" font-size="16" font-weight="600">基础模型本身</text>
+  <text class="sans ink2" x="340" y="650" font-size="13">权重参数 · Transformer 计算 · GPU/TPU 集群（相对稳定）</text>
+
+  <!-- Return token path -->
+  <path class="arr-ret" d="M 118 645 L 72 645 L 72 164 L 112 164" marker-end="url(#ar2)"/>
+  <text class="mono acc" x="56" y="405" text-anchor="middle" font-size="11" transform="rotate(-90 56 405)">GENERATED TOKENS / RESPONSE</text>
+
+  <!-- Right callout card -->
+  <rect class="note" x="876" y="438" width="268" height="148" rx="6"/>
+  <text class="mono acc" x="896" y="468" font-size="11.5" letter-spacing="1.2">KEY INSIGHT</text>
+  <line x1="896" y1="480" x2="1124" y2="480" stroke="#d9d0bf" stroke-width="1"/>
+  <text class="sans ink2" x="896" y="505" font-size="13">· 基础模型训练成本高，更新周期长</text>
+  <text class="sans ink2" x="896" y="531" font-size="13">· 推理层可按周迭代调度、约束与插件</text>
+  <text class="sans ink2" x="896" y="557" font-size="13">· 同一模型 + 不同推理层 = 显著差距</text>
+
+  <text class="mono ink3" x="1144" y="674" text-anchor="end" font-size="11">FIG. 03 · ALLEN SHAO</text>
+</svg>

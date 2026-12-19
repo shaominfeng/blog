@@ -6,139 +6,65 @@ part: "insight"
 order: 11
 readingTime: 4
 date: "2026-01-29"
+updated: "2026-12-19"
 tags: ["Deep dive"]
 ---
 
-> Core insight: from model iteration to inference layer optimization
+> It is easy to credit every leap in AI products to a newly trained model. In practice, the changes that ship most often — and separate strong engineering teams from average ones — usually happen in the inference layer.
 
-> **The restaurant analogy, in one line**: most people think AI competition is a contest of head chefs (the model). It is a contest of the whole restaurant (head chef + service team + management + optimization).
-> **The inference layer (the service team) is the real difference**: same head chef, but Anthropic's head waiter (the inference layer) is better at planning, cost optimization and process management.
-> Full version: [the restaurant analogy](/blog/en/ai-evolution/restaurant-analogy/#the-inference-layer-the-service-team-is-the-core)
+Borrowing the [restaurant analogy from Chapter 2](/blog/en/ai-evolution/restaurant-analogy/#the-inference-layer-the-service-team-is-the-core): the model is the head chef, and the inference layer is the front-of-house team. The chef sets the ceiling, while the service team decides whether the meal lands accurately, quickly, and within budget.
 
----
+## Five layers behind a single model call
 
-## The core insight
+![Five-layer architecture behind a model call](/blog/images/architecture-full-stack-en.svg)
 
-What the industry calls a “model upgrade” may in fact be nothing more than inference layer optimization, with no retraining at all. At the same time, **Skills are becoming the standard component of the inference layer**. These two trends are reshaping the whole AI industry.
+*Figure: five layers from user application to base model. Layer 3, the inference serving layer (highlighted in accent), is where engineering iterates fastest.*
 
----
+| Layer | Responsibility | Typical mechanisms |
+| --- | --- | --- |
+| User application | Send requests, render output, drive UX | CLI, IDE plugin, web client, SDK |
+| Layer 1 · API Gateway | Entry point and first security boundary | Nginx / Kong, auth, rate limiting, geo-routing, load balancing |
+| Layer 2 · Business service | Request assembly, caching, billing | Prompt caching, system-prompt injection, safety checks, metering |
+| Layer 3 · Inference serving | **Orchestration, constraints, and acceleration** | vLLM, TensorRT-LLM, dynamic batching, quantization, on-demand Skills, MCP calls, RAG |
+| Layer 4 · Base model | Weight computation and token generation | Transformer inference on GPU / TPU clusters (slow to update) |
 
-## The full architecture of a model call
+## Why the inference layer acts like an evolution engine
 
-![The full architecture of a model call](/blog/images/architecture-full-stack.webp)
+Many upgrades that feel dramatic from the outside do not require tens of millions of dollars of retraining. They happen at Layer 3:
 
-*Figure: the 5 layers from user application to model execution. Layer 3, the inference serving layer (in gold), is where the innovation happens*
+- **Context and system-prompt tuning**: tighter boundaries and cleaner tool descriptions move real-world task success rates dramatically on the exact same weights.
+- **Reasoning and workflow orchestration**: baking “plan first” or “reproduce before patching” into runtime execution makes hard tasks far more reliable.
+- **Batching, caching, and quantization**: dynamic batching, KV-cache reuse, and quantization cut latency and compute cost without much quality loss.
+- **Tools and knowledge orchestration**: MCP connects live data and Skills inject domain SOPs, so the model does not need to memorize everything inside its weights.
 
----
+That means **even if a base model sits still for six months, weekly improvements in the inference layer still make the product feel smarter.**
 
-## The layers, one by one
+## Where Skills fit inside the inference layer
 
-### Layer 1: API Gateway
-- **Role**: traffic entry point, the first line of security
-- **Key tech**: Nginx/Kong, rate limiting, geo-routing
+Skills, RAG, orchestration logic, and sandbox execution (complemented by connection protocols like MCP) are not magic incantations stuffed into a prompt. They are pluggable modules at the inference layer:
 
-### Layer 2: business service layer
-- **Role**: prompt caching (implemented here!), business logic
-- **Key tech**: Redis cache, content filtering, billing
+- **Web search**: triggered only when real-time data is needed, returning trimmed context instead of raw pages.
+- **Code execution**: runs code and tests inside a sandbox, feeding actual failures back into the loop.
+- **Skills**: keeps only short metadata resident, loading team standards and SOPs on demand.
+- **Memory / RAG**: pulls relevant slices from long histories or docs instead of dumping the whole store into context.
 
-### Layer 3: inference serving layer
-- **Role**: **the main battleground for innovation**
-- Skills plugins make the same model show different capabilities
-- Inference optimization (batching, quantization) buys 3-5x performance
-- **Key tech**: vLLM, TensorRT-LLM, dynamic batching
+Keeping these outside the weights has one huge payoff: updating a policy does not require retraining. You edit a versioned, reviewable, revertible asset.
 
-### Layer 4: the model itself
-- **Role**: pure math, relatively stable
-- This layer rarely changes (training is too expensive)
+## Tracing one real request
 
----
+Take “What's the weather in Beijing today?” across all five layers:
 
-## Truth one: the inference layer is the evolution engine
+1. **User application**: the client sends the request.
+2. **API Gateway**: authenticates, rate-limits, and routes it.
+3. **Business service**: checks prompt cache (miss), injects system prompt and current date (e.g. `2026-01-27`).
+4. **Inference serving**: detects the need for live data → calls a weather tool → packs the trimmed result (e.g. `2°C, sunny and cold`) → batches it with other requests for the model.
+5. **Base model**: generates output tokens.
+6. **Return & metering**: attaches source links, runs safety checks, meters actual tokens, updates cache, and returns: “It's 2°C and sunny in Beijing today. Dress warmly if you head out.”
 
-The “upgrades” we see, GPT-4 to GPT-4 Turbo or Claude 3 to Claude 3.5, are most likely not tens of millions of dollars of retraining. They are:
+## What this means for engineering teams
 
-- **System prompt tuning**: tighter instructions, better behavior
-- **Chain-of-thought injection (CoT)**: add “think step by step” logic in the inference layer, accuracy up 30-50%
-- **Batching and quantization**: INT8 quantization plus dynamic batching, 3-4x faster, 70% cheaper
-- **Tool orchestration**: bolt search, code execution and the like onto the inference layer instead of training a new model
+- **Faster iteration**: instead of waiting for the next flagship model, teams can refine Skills, eval sets, and tool boundaries every week.
+- **Where the moat sits**: base models increasingly behave like utilities. What is hard to copy is the workflow, domain judgment, and verification harness built in front of them.
+- **Cost and reliability are engineering calls**: same model, different scheduling, compaction, and constraints — cost per completed task and reliability can differ by multiples.
 
-Which means: **one base model, optimized at the inference layer over time, can look like it keeps evolving.**
-
----
-
-## Truth two: Skills are the plugin system of the inference layer
-
-Today's Skills (Claude's MCP, OpenAI's GPTs) are not “instructions for the model”. They are **pluggable optimization modules for the inference layer**:
-
-```
-Base model (stable, layer 4)
-    ↓
-Inference layer + Skills plugins (layer 3)
-    ↓
-The “capability” that comes out
-```
-
-Each Skill is a standalone inference layer component:
-- **Web Search Skill**: decides real-time information is needed, calls the search API, merges the results
-- **Code Execution Skill**: extracts the code, runs it in a sandbox, returns the result
-- **Memory Skill**: retrieves past conversations with RAG and injects them into context
-
----
-
-## A data flow walkthrough
-
-Let's trace one real call:
-
-```
-1. User input: "What's the weather in Beijing today?"
-   ↓
-2. API Gateway: authenticate, pass
-   ↓
-3. Business service layer:
-   - Check prompt cache: miss
-   - Inject system prompt: "You are Claude. The current time is 2026-01-27"
-   ↓
-4. Inference serving layer:
-   - Skill check: Web Search Skill needed
-   - Call search API: fetch Beijing weather data
-   - Assemble augmented prompt: "[weather data] 28°C sunny + user question"
-   - Batching: packed with 7 other requests
-   - Send to the model
-   ↓
-5. Model computation: generate the answer token sequence
-   ↓
-6. Response handling:
-   - Skill post-processing: attach source links
-   - Content check: pass
-   - Billing: 150 input + 50 output tokens
-   - Cache the prompt for next time
-   ↓
-7. User receives: "It's 28°C and sunny in Beijing today. Good day to go out."
-```
-
----
-
-## What it means for the industry
-
-Three consequences:
-
-### 1. Faster iteration
-From “6 months to train a new model” to “1 week to ship a new Skill”
-
-### 2. An ecosystem explosion
-A Skills marketplace shows up, an App Store for Skills, where third-party developers contribute domain-specific ones
-
-### 3. Value migrates
-The fight moves from “whose model is stronger” to “whose inference layer is better optimized and whose Skills ecosystem is richer”
-
----
-
-## Conclusion
-
-**The base model is becoming a commoditized floor. The real moat is engineering at the inference layer and the way Skills are composed.**
-
-This lowers the bar for building AI applications, and it opens the door to personalized AI. Every person, every company ends up with a distinct set of Skills, and the same base model behaves differently for each of them.
-
-**Developers who get this will hold a large advantage over the next decade.**
-
----
+Once you see this layer clearly, every model launch invites a second question: did the weights improve, or did the service team in front of them get better?

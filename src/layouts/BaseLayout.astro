@@ -40,9 +40,10 @@ const fullTitle = title === SITE.blogTitle || title === homeLabel ? SITE.name + 
 
 // 中英文等价路径：/blog/x/ ↔ /blog/en/x/
 const path = Astro.url.pathname;
-const inner = path.startsWith(SITE.base + '/en')
-  ? path.slice((SITE.base + '/en').length)
-  : path.slice(SITE.base.length);
+const inner =
+  path === SITE.base + '/en' || path.startsWith(SITE.base + '/en/')
+    ? path.slice((SITE.base + '/en').length)
+    : path.slice(SITE.base.length);
 const pairPath = (target: 'zh' | 'en') =>
   new URL((target === 'en' ? SITE.base + '/en' : SITE.base) + (inner || '/'), Astro.site).toString();
 // 404 等非页面产物不输出 hreflang
@@ -101,7 +102,12 @@ const BAIDU_PUSH_SNIPPET =
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="icon" href={SITE.base + '/favicon.svg'} type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={SITE.name + ' · ' + homeLabel} href={SITE.base + '/rss.xml'} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.name + ' · ' + homeLabel}
+      href={lang === 'en' ? SITE.base + '/en/rss.xml' : SITE.base + '/rss.xml'}
+    />
     <meta name="theme-color" content="#f7f3eb" />
     <meta name="generator" content={Astro.generator} />
 

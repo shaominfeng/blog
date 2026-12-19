@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">AI 系统的四层餐厅类比架构</title>
+  <desc id="desc">四层架构：顾客层（用户）、前厅服务团队（推理层）、后厨（模型与算力层）、工具与资源层（Skills 菜谱、MCP 采购、Function Calling 基础厨具）。</desc>
+  <style>
+    .bg { fill: #f7f3eb; }
+    .card { fill: #fffdf8; stroke: #c3b7a2; stroke-width: 1.5; }
+    .card-hot { fill: #fdf4ee; stroke: #cd431d; stroke-width: 2.2; }
+    .sub { fill: #fffdf8; stroke: #d9d0bf; stroke-width: 1.2; }
+    .sans { font-family: "Inter Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+    .serif { font-family: "Instrument Serif", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ink { fill: #17140f; }
+    .ink2 { fill: #453e33; }
+    .ink3 { fill: #6f6656; }
+    .acc { fill: #cd431d; }
+    .arr { stroke: #a53214; stroke-width: 1.8; fill: none; }
+  </style>
+  <defs>
+    <marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#a53214" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="680"/>
+  <rect x="24" y="24" width="1152" height="632" rx="4" fill="none" stroke="#d9d0bf" stroke-width="1"/>
+
+  <text class="mono acc" x="60" y="68" font-size="12" letter-spacing="2">MENTAL MODEL</text>
+  <text class="serif ink" x="60" y="106" font-size="34" font-weight="600">用一家餐厅，理解 AI 系统的四层分工</text>
+
+  <!-- Quadrant 1: Customer -->
+  <g transform="translate(60, 140)">
+    <rect class="card" width="510" height="200" rx="6"/>
+    <rect width="510" height="5" rx="2" fill="#453e33"/>
+    <text class="mono ink3" x="24" y="34" font-size="11.5" letter-spacing="1.2">LAYER 01 · 顾客层</text>
+    <text class="serif ink" x="24" y="68" font-size="26" font-weight="600">顾客 = 用户</text>
+    <rect class="sub" x="24" y="90" width="462" height="48" rx="4"/>
+    <text class="sans ink" x="40" y="119" font-size="14.5">「给我一桌川菜宴席，8 人，预算 2000，有人不吃辣。」</text>
+    <text class="sans ink3" x="24" y="168" font-size="13">2022 年必须当烹饪专家写清每个步骤 → 2026 年只需说清目标与约束</text>
+  </g>
+
+  <!-- Quadrant 2: Kitchen / Model -->
+  <g transform="translate(630, 140)">
+    <rect class="card" width="510" height="200" rx="6"/>
+    <rect width="510" height="5" rx="2" fill="#17140f"/>
+    <text class="mono ink3" x="24" y="34" font-size="11.5" letter-spacing="1.2">LAYER 03 · 后厨 / 模型层</text>
+    <text class="serif ink" x="24" y="68" font-size="26" font-weight="600">主厨 = AI 模型</text>
+    <rect class="sub" x="24" y="90" width="222" height="82" rx="4"/>
+    <text class="sans ink" x="40" y="116" font-size="13.5" font-weight="600">技艺与记忆力</text>
+    <text class="sans ink2" x="40" y="138" font-size="12.5">参数规模 = 烹饪功底</text>
+    <text class="sans ink3" x="40" y="158" font-size="12.5">上下文 = 4K → 100K → 2M</text>
+    <rect class="sub" x="264" y="90" width="222" height="82" rx="4"/>
+    <text class="sans ink" x="280" y="116" font-size="13.5" font-weight="600">炉灶与能源</text>
+    <text class="sans ink2" x="280" y="138" font-size="12.5">炉灶数量 = GPU 集群规模</text>
+    <text class="sans ink3" x="280" y="158" font-size="12.5">火力大小 = 算力与吞吐速度</text>
+  </g>
+
+  <!-- Arrows -->
+  <line class="arr" x1="315" y1="340" x2="315" y2="386" marker-end="url(#ra)"/>
+  <text class="mono acc" x="328" y="368" font-size="11">点菜 / 需求</text>
+  <path class="arr" d="M 570 468 L 600 468 L 600 240 L 622 240" marker-end="url(#ra)"/>
+  <line class="arr" x1="885" y1="340" x2="885" y2="386" marker-end="url(#ra)"/>
+  <text class="mono acc" x="898" y="368" font-size="11">调用工具与资源</text>
+
+  <!-- Quadrant 3: Service Team (Highlight) -->
+  <g transform="translate(60, 392)">
+    <rect class="card-hot" width="510" height="214" rx="6"/>
+    <rect width="510" height="6" rx="2" fill="#cd431d"/>
+    <text class="mono acc" x="24" y="36" font-size="11.5" letter-spacing="1.2">LAYER 02 · 前厅服务团队 / 推理层（核心差异）</text>
+    <text class="serif ink" x="24" y="70" font-size="26" font-weight="600">领班与团队 = 推理层</text>
+    <rect class="sub" x="24" y="92" width="144" height="74" rx="4"/>
+    <text class="sans ink" x="96" y="120" text-anchor="middle" font-size="13.5" font-weight="600">助手系统</text>
+    <text class="sans ink3" x="96" y="144" text-anchor="middle" font-size="12">记录历史 · 压缩</text>
+    <rect class="sub" x="182" y="92" width="146" height="74" rx="4" stroke="#cd431d" stroke-width="1.5"/>
+    <text class="sans acc" x="255" y="120" text-anchor="middle" font-size="13.5" font-weight="600">Agent 领班</text>
+    <text class="sans ink2" x="255" y="144" text-anchor="middle" font-size="12">规划 · 协调 · 省成本</text>
+    <rect class="sub" x="342" y="92" width="144" height="74" rx="4"/>
+    <text class="sans ink" x="414" y="120" text-anchor="middle" font-size="13.5" font-weight="600">API Gateway</text>
+    <text class="sans ink3" x="414" y="144" text-anchor="middle" font-size="12">接待 · 鉴权 · 计费</text>
+    <text class="sans ink2" x="24" y="192" font-size="12.5">同样等级的主厨，不同的服务团队往往拉开体验与成本的差距。</text>
+  </g>
+
+  <!-- Quadrant 4: Tools & Resources -->
+  <g transform="translate(630, 392)">
+    <rect class="card" width="510" height="214" rx="6"/>
+    <rect width="510" height="5" rx="2" fill="#0d9488"/>
+    <text class="mono ink3" x="24" y="36" font-size="11.5" letter-spacing="1.2">LAYER 04 · 工具与资源层</text>
+    <text class="serif ink" x="24" y="70" font-size="26" font-weight="600">菜谱、采购与厨具</text>
+    <rect class="sub" x="24" y="92" width="144" height="92" rx="4"/>
+    <text class="sans ink" x="96" y="122" text-anchor="middle" font-size="13.5" font-weight="600">Skills · 菜谱</text>
+    <text class="sans ink2" x="96" y="146" text-anchor="middle" font-size="12">知识与标准流程</text>
+    <text class="sans ink3" x="96" y="166" text-anchor="middle" font-size="11.5">「知道怎么做」</text>
+    <rect class="sub" x="182" y="92" width="146" height="92" rx="4"/>
+    <text class="sans ink" x="255" y="122" text-anchor="middle" font-size="13.5" font-weight="600">MCP · 采购</text>
+    <text class="sans ink2" x="255" y="146" text-anchor="middle" font-size="12">连接外部数据与服务</text>
+    <text class="sans ink3" x="255" y="166" text-anchor="middle" font-size="11.5">「能拿到什么」</text>
+    <rect class="sub" x="342" y="92" width="144" height="92" rx="4"/>
+    <text class="sans ink" x="414" y="122" text-anchor="middle" font-size="13.5" font-weight="600">Function Call</text>
+    <text class="sans ink2" x="414" y="146" text-anchor="middle" font-size="12">刀、锅、铲等厨具</text>
+    <text class="sans ink3" x="414" y="166" text-anchor="middle" font-size="11.5">基础工具调用</text>
+  </g>
+
+  <text class="mono ink3" x="1140" y="638" text-anchor="end" font-size="11">FIG. 02 · ALLEN SHAO</text>
+</svg>

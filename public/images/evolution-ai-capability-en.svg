@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">AI Capability Evolution: From Conversation to Collaboration (2022–2026)</title>
+  <desc id="desc">Five stages of evolution: 2022 Chat AI, 2023 Long-context AI, 2024 Reasoning AI, 2025 Agent AI, and 2026 Collaborative AI, showing how bottlenecks shift at each stage.</desc>
+  <style>
+    .bg { fill: #f7f3eb; }
+    .card { fill: #fffdf8; stroke: #c3b7a2; stroke-width: 1.5; }
+    .card-hot { fill: #fffdf8; stroke: #cd431d; stroke-width: 2; }
+    .pill { fill: #f0e9dc; stroke: #d9d0bf; stroke-width: 1; }
+    .pill-hot { fill: #f2d9ce; stroke: #cd431d; stroke-width: 1; }
+    .sans { font-family: "Inter Variable", system-ui, -apple-system, sans-serif; }
+    .serif { font-family: "Instrument Serif", Georgia, serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ink { fill: #17140f; }
+    .ink2 { fill: #453e33; }
+    .ink3 { fill: #6f6656; }
+    .acc { fill: #cd431d; }
+    .line { stroke: #d9d0bf; stroke-width: 1.25; }
+    .arr { stroke: #a53214; stroke-width: 1.75; fill: none; }
+    .spine { stroke: #c3b7a2; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#a53214" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e8dfcf" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect class="bg" width="1280" height="680"/>
+  <rect width="1280" height="680" fill="url(#grid)" opacity="0.55"/>
+  <rect x="28" y="28" width="1224" height="624" rx="4" fill="none" stroke="#d9d0bf" stroke-width="1"/>
+
+  <text class="mono acc" x="68" y="82" font-size="13" letter-spacing="2">TIMELINE · 2022.11 — 2026.01</text>
+  <text class="serif ink" x="68" y="132" font-size="44">AI Capability Evolution: From Chat to Collaboration</text>
+  <text class="sans ink3" x="68" y="166" font-size="15.5">Every breakthrough solved the previous constraint — and pushed the next bottleneck to the front.</text>
+  <line class="line" x1="68" y1="194" x2="1212" y2="194"/>
+
+  <line class="spine" x1="176" y1="242" x2="1132" y2="242"/>
+
+  <g transform="translate(68, 224)">
+    <circle cx="108" cy="18" r="8" fill="#17140f"/>
+    <text class="mono ink" x="108" y="54" text-anchor="middle" font-size="14" font-weight="600">2022</text>
+    <rect class="card" x="0" y="72" width="216" height="260" rx="6"/>
+    <rect x="0" y="72" width="216" height="5" rx="2" fill="#453e33"/>
+    <text class="mono ink3" x="20" y="106" font-size="11" letter-spacing="1.2">STAGE 01</text>
+    <text class="serif ink" x="20" y="140" font-size="30">Chat AI</text>
+    <line class="line" x1="20" y1="154" x2="196" y2="154"/>
+    <text class="sans ink2" x="20" y="180" font-size="13">Understand intent, reply</text>
+    <text class="sans ink3" x="20" y="204" font-size="12.5">Context: 4K tokens</text>
+    <text class="sans ink3" x="20" y="228" font-size="12.5">ChatGPT, Copilot</text>
+    <rect class="pill" x="20" y="274" width="176" height="36" rx="18"/>
+    <text class="sans ink2" x="108" y="297" text-anchor="middle" font-size="12" font-weight="500">Passive · Q&amp;A tool</text>
+  </g>
+
+  <line class="arr" x1="288" y1="426" x2="310" y2="426" marker-end="url(#arrow)"/>
+
+  <g transform="translate(314, 224)">
+    <circle cx="108" cy="18" r="8" fill="#17140f"/>
+    <text class="mono ink" x="108" y="54" text-anchor="middle" font-size="14" font-weight="600">2023</text>
+    <rect class="card" x="0" y="72" width="216" height="260" rx="6"/>
+    <rect x="0" y="72" width="216" height="5" rx="2" fill="#453e33"/>
+    <text class="mono ink3" x="20" y="106" font-size="11" letter-spacing="1.2">STAGE 02</text>
+    <text class="serif ink" x="20" y="140" font-size="30">Long Context</text>
+    <line class="line" x1="20" y1="154" x2="196" y2="154"/>
+    <text class="sans ink2" x="20" y="180" font-size="13">Whole docs &amp; history</text>
+    <text class="sans ink3" x="20" y="204" font-size="12.5">Context: 100K → 128K</text>
+    <text class="sans ink3" x="20" y="228" font-size="12.5">Claude 2, GPT-4</text>
+    <rect class="pill" x="20" y="274" width="176" height="36" rx="18"/>
+    <text class="sans ink2" x="108" y="297" text-anchor="middle" font-size="12" font-weight="500">Memory · Prompt peak</text>
+  </g>
+
+  <line class="arr" x1="534" y1="426" x2="556" y2="426" marker-end="url(#arrow)"/>
+
+  <g transform="translate(560, 224)">
+    <circle cx="108" cy="18" r="8" fill="#17140f"/>
+    <text class="mono ink" x="108" y="54" text-anchor="middle" font-size="14" font-weight="600">2024</text>
+    <rect class="card" x="0" y="72" width="216" height="260" rx="6"/>
+    <rect x="0" y="72" width="216" height="5" rx="2" fill="#453e33"/>
+    <text class="mono ink3" x="20" y="106" font-size="11" letter-spacing="1.2">STAGE 03</text>
+    <text class="serif ink" x="20" y="140" font-size="30">Reasoning AI</text>
+    <line class="line" x1="20" y1="154" x2="196" y2="154"/>
+    <text class="sans ink2" x="20" y="180" font-size="13">Plan steps, call tools</text>
+    <text class="sans ink3" x="20" y="204" font-size="12.5">Caching &amp; open weights</text>
+    <text class="sans ink3" x="20" y="228" font-size="12.5">o1, MCP, DeepSeek-V3</text>
+    <rect class="pill" x="20" y="274" width="176" height="36" rx="18"/>
+    <text class="sans ink2" x="108" y="297" text-anchor="middle" font-size="12" font-weight="500">Thinking · Standards</text>
+  </g>
+
+  <line class="arr" x1="780" y1="426" x2="802" y2="426" marker-end="url(#arrow)"/>
+
+  <g transform="translate(806, 224)">
+    <circle cx="108" cy="18" r="9" fill="#cd431d"/>
+    <text class="mono acc" x="108" y="54" text-anchor="middle" font-size="14" font-weight="600">2025</text>
+    <rect class="card-hot" x="0" y="72" width="216" height="260" rx="6"/>
+    <rect x="0" y="72" width="216" height="6" rx="2" fill="#cd431d"/>
+    <text class="mono acc" x="20" y="106" font-size="11" letter-spacing="1.2">STAGE 04</text>
+    <text class="serif ink" x="20" y="140" font-size="30">Agent AI</text>
+    <line class="line" x1="20" y1="154" x2="196" y2="154"/>
+    <text class="sans ink2" x="20" y="180" font-size="13">Multi-step autonomy</text>
+    <text class="sans ink3" x="20" y="204" font-size="12.5">Context: 1M–2M tokens</text>
+    <text class="sans ink3" x="20" y="228" font-size="12.5">Opus 4.5, Skills, R1</text>
+    <rect class="pill-hot" x="20" y="274" width="176" height="36" rx="18"/>
+    <text class="sans acc" x="108" y="297" text-anchor="middle" font-size="12" font-weight="600">Autonomy · Know-how</text>
+  </g>
+
+  <line class="arr" x1="1026" y1="426" x2="1048" y2="426" marker-end="url(#arrow)"/>
+
+  <g transform="translate(1052, 224)">
+    <circle cx="80" cy="18" r="9" fill="#cd431d"/>
+    <text class="mono acc" x="80" y="54" text-anchor="middle" font-size="14" font-weight="600">2026</text>
+    <rect class="card-hot" x="0" y="72" width="160" height="260" rx="6"/>
+    <rect x="0" y="72" width="160" height="6" rx="2" fill="#cd431d"/>
+    <text class="mono acc" x="16" y="106" font-size="11" letter-spacing="1.2">STAGE 05</text>
+    <text class="serif ink" x="16" y="140" font-size="28">Collab AI</text>
+    <line class="line" x1="16" y1="154" x2="144" y2="154"/>
+    <text class="sans ink2" x="16" y="180" font-size="12.5">Multi-agent work</text>
+    <text class="sans ink2" x="16" y="202" font-size="12.5">Human–AI loops</text>
+    <text class="sans ink3" x="16" y="228" font-size="12">Cowork</text>
+    <text class="sans ink3" x="16" y="246" font-size="12">OpenClaw</text>
+    <rect class="pill-hot" x="16" y="274" width="128" height="36" rx="18"/>
+    <text class="sans acc" x="80" y="297" text-anchor="middle" font-size="11.5" font-weight="600">Colleague · Trust</text>
+  </g>
+
+  <line class="line" x1="68" y1="588" x2="1212" y2="588"/>
+  <text class="mono ink3" x="68" y="618" font-size="12" letter-spacing="1.2">BOTTLENECK SHIFT:</text>
+  <text class="sans ink2" x="234" y="618" font-size="13">Context length  →  Reasoning &amp; tool calls  →  Cost &amp; domain knowledge  →  Permissions &amp; accountability</text>
+  <text class="mono ink3" x="1212" y="618" text-anchor="end" font-size="12">FIG. 01 · ALLEN SHAO</text>
+</svg>
