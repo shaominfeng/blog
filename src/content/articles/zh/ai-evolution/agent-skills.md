@@ -1,7 +1,7 @@
 ---
-title: "Agent Skills：比 MCP 更重要的创新"
+title: "Agent Skills：在 MCP 之外的另一层拼图"
 subtitle: "把领域知识变成可安装的资产"
-description: "Skills 补的不是模型能力，而是架构：把团队最佳实践沉淀为可复用、可版本化的知识包，Token 更省，边界更清晰。"
+description: "Skills 补充的更多是架构而非模型本身：把团队最佳实践沉淀为可复用、可版本化的知识包，Token 更省，边界更清晰。"
 part: "deep-dive"
 order: 10
 readingTime: 4

@@ -1,7 +1,7 @@
 ---
-title: "MCP 协议：从炒作到现实"
+title: "MCP 协议：热闹之后，回到现实"
 subtitle: "800 万次下载之后"
-description: "MCP 解决了「AI 能连什么」，但 Token 效率、安全边界与企业级治理仍是现实问题。它是能力层，不是智慧层。"
+description: "MCP 解决了「AI 能连什么」，但 Token 效率、安全边界与企业级治理仍是需要面对的问题。它更接近能力层，而非智慧层。"
 part: "deep-dive"
 order: 9
 readingTime: 4

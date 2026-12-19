@@ -1,7 +1,7 @@
 ---
-title: "MCP: From Hype to Reality"
+title: "MCP: Beyond the Hype, Back to Reality"
 subtitle: "After eight million downloads"
-description: "MCP solved “what AI can connect to.” Token efficiency, security boundaries, and enterprise governance are still open problems. It is a capability layer, not an intelligence layer."
+description: "MCP solved “what AI can connect to.” Token efficiency, security boundaries, and enterprise governance remain open questions. It sits closer to a capability layer than an intelligence layer."
 part: "deep-dive"
 order: 9
 readingTime: 4

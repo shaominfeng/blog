@@ -1,6 +1,6 @@
 ---
-title: "The Rise and Fall of Prompt Engineering"
-subtitle: "It didn't die. It sank."
+title: "The Evolution of Prompt Engineering"
+subtitle: "It didn't disappear. It moved behind the scenes."
 description: "From $200,000 salaries to a 70% drop in postings, prompt engineering sank from the user side into the system: system prompts, tool descriptions, and Skills became the new carriers."
 part: "deep-dive"
 order: 8

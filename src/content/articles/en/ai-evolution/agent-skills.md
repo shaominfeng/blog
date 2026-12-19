@@ -1,7 +1,7 @@
 ---
-title: "Agent Skills: The Innovation That Matters More Than MCP"
+title: "Agent Skills: The Other Layer Alongside MCP"
 subtitle: "Turning domain knowledge into an installable asset"
-description: "Skills don't fix model capability. They fix architecture: team best practices captured as reusable, versionable knowledge packs. Less token spend, cleaner boundaries."
+description: "Skills focus less on model capability and more on architecture: team best practices captured as reusable, versionable knowledge packs, with lower token spend and cleaner boundaries."
 part: "deep-dive"
 order: 10
 readingTime: 4

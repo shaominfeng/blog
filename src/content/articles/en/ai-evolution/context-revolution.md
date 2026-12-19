@@ -1,6 +1,6 @@
 ---
 title: "The Context Revolution: From 4K to 2M"
-subtitle: "After 500x growth, cost is the next battleground"
+subtitle: "After 500x growth, cost becomes the next question"
 description: "500x in three years. Long context solved forgetting, and pushed cost, latency, and information noise to a new order of magnitude — which is what produced three optimization paths: cache, compression, retrieval."
 part: "deep-dive"
 order: 7

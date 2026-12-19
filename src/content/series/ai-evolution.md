@@ -54,13 +54,13 @@ zh:
   tldr:
     - label: 01 / 能力
       title: 能力在跃迁，瓶颈也在转移。
-      body: 上下文、推理、工具、协作依次成为主战场，每一次突破都会暴露下一层约束。
+      body: 上下文、推理、工具、协作依次成为关注焦点，每一次突破都会暴露下一层约束。
     - label: 02 / 架构
-      title: MCP 与 Skills 不是替代关系。
-      body: 一个解决「能连什么」，一个解决「知道怎么做」。真正的 Agent 架构，两者都要。
+      title: MCP 与 Skills 彼此互补。
+      body: 一个解决「能连什么」，一个解决「知道怎么做」。完整的 Agent 架构，通常两者都需要。
     - label: 03 / 差距
-      title: 真正的差距在推理层。
-      body: 同样的模型，不同的调度、约束与领域知识，产出可以差一个量级。
+      title: 真正的差距常在推理层。
+      body: 同样的模型，不同的调度、约束与领域知识，产出可能差上一个量级。
   paths:
     - title: 快速概览
       desc: 只有半小时：先拿到全景和心智模型，知道三年里发生了什么。
@@ -108,12 +108,12 @@ en:
   tldr:
     - label: 01 / Capability
       title: Capability leaps, and the bottleneck moves with it.
-      body: Context, reasoning, tools and collaboration took turns as the main battleground. Every breakthrough exposed the next constraint.
+      body: Context, reasoning, tools and collaboration took turns as the central focus. Every breakthrough exposed the next constraint.
     - label: 02 / Architecture
-      title: MCP and Skills do not replace each other.
-      body: One answers what you can connect to, the other how the work gets done. A real agent architecture needs both.
+      title: MCP and Skills complement each other.
+      body: One answers what you can connect to, the other how the work gets done. A well-rounded agent architecture usually needs both.
     - label: 03 / Gap
-      title: The real gap sits in the reasoning layer.
+      title: The real gap often sits in the reasoning layer.
       body: Same model, different orchestration, constraints and domain knowledge — the output can differ by an order of magnitude.
   paths:
     - title: Quick overview
