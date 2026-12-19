@@ -212,11 +212,18 @@ button {
   transition: transform 0.25s var(--ease);
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
   color: var(--accent);
 }
 
-.site-nav a:hover::after {
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 
@@ -552,6 +559,7 @@ button {
   font-family: var(--mono);
   font-size: var(--fs-xs);
   color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
 }
 
 .row-main {
@@ -603,6 +611,7 @@ button {
   font-size: var(--fs-xs);
   color: var(--ink-3);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ——— stats band ——— */

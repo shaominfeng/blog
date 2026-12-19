@@ -39,6 +39,7 @@ const minutes = totalMinutes(sorted);
         <span class="pr-meta">
           <span>{essay.data.date?.replaceAll('-', '.')}</span>
           <span>{t.article.minutes(minutesOf(essay))}</span>
+          <span class="pr-arrow" aria-hidden="true">→</span>
         </span>
       </a>
     ))}
@@ -47,7 +48,9 @@ const minutes = totalMinutes(sorted);
 
 {(meta.outroTitle || meta.outro) && (
   <section class="shell page-about">
-    {meta.outroTitle && <p class="page-statement">{meta.outroTitle}</p>}
-    {meta.outro && <p>{meta.outro}</p>}
+    <div class="page-about-card">
+      {meta.outroTitle && <p class="page-statement">{meta.outroTitle}</p>}
+      {meta.outro && <p>{meta.outro}</p>}
+    </div>
   </section>
 )}
