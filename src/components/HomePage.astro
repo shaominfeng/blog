@@ -15,37 +15,29 @@ const t = BLOG_UI[lang];
 const base = basePath(lang);
 const [seriesList, all] = await Promise.all([allSeries(), getCollection('articles')]);
 
-// 连载（章节型系列，整体算一条）+ 单篇集合（每篇一条）
 const chapterSeries = seriesList.filter((entry) => entry.data.kind === 'chapters');
 const essaysMeta = seriesList.find((entry) => entry.data.kind === 'essays');
 const essays = essaysMeta ? byDateDesc(inSeries(all, essaysMeta.id, lang)) : [];
 
-/** 首页的一行：连载和单篇结构相同，只在徽标与元信息上不同 */
 const rows = [
   ...chapterSeries.map((entry) => ({
     kind: 'series' as const,
     topic: entry.data.topic,
-    badge: t.home.badgeSeries,
     title: entry.data[lang].title,
     desc: entry.data[lang].subtitle ?? entry.data[lang].description,
     href: seriesUrl(entry.id, lang),
-    meta: [t.series.chapterCount(inSeries(all, entry.id, lang).length)],
+    meta: [t.home.badgeSeries, t.series.chapterCount(inSeries(all, entry.id, lang).length)],
   })),
   ...essays.map((essay) => ({
     kind: 'essay' as const,
     topic: essay.data.topic,
-    badge: t.home.badgeEssay,
     title: essay.data.title,
-    desc: essay.data.description,
+    desc: essay.data.subtitle ?? essay.data.description,
     href: articleUrl(essay),
     meta: [essay.data.date.replaceAll('-', '.'), t.article.minutes(minutesOf(essay))],
   })),
 ];
 
-/**
- * 没有 topic 的条目会在分组里找不到去处，直接让构建失败，
- * 而不是让内容静默地从首页消失（部署流水线只跑 build）。
- */
 const unassigned = rows.find((row) => !row.topic);
 if (unassigned) {
   throw new Error(`缺少 topic，首页无法分组：${unassigned.href}（见 src/data/topics.json）`);
@@ -93,7 +85,6 @@ const structuredData = {
 
 <BaseLayout title={t.home.title} description={t.home.description} lang={lang} structuredData={structuredData}>
   <header class="shell page-head home-head">
-    <p class="label">{t.home.label}</p>
     <h1>{t.home.title}</h1>
     <p class="page-intro">{t.home.intro}</p>
     <div class="page-meta">
@@ -103,56 +94,26 @@ const structuredData = {
     </div>
   </header>
 
-  {groups.length > 1 && (
-    <nav class="shell" aria-label={t.home.topicsLabel}>
-      <div class="topic-index">
-        {groups.map((group) => (
-          <a href={'#topic-' + group.key}>
-            <span class="topic-label">{group.label}</span>
-            <span class="topic-count">{String(group.rows.length).padStart(2, '0')}</span>
-          </a>
-        ))}
-      </div>
-    </nav>
-  )}
-
-  {groups.map((group, idx) => (
-    <section class="shell blog-section" id={'topic-' + group.key}>
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="section-index">{String(idx + 1).padStart(2, '0')}</span>
-          <h2 class="section-title">{group.label}</h2>
-        </div>
-        <span class="section-note">{String(group.rows.length).padStart(2, '0')}</span>
-      </div>
-
-      <div class="post-list">
-        {group.rows.map((row) => (
-          <a class:list={['post-row', { 'is-series': row.kind === 'series' }]} href={row.href}>
-            <span class="pr-main">
-              <span class="pr-heading">
-                <span class:list={['pr-badge', { 'is-series': row.kind === 'series' }]}>{row.badge}</span>
+  <div class="shell home-groups">
+    {groups.map((group) => (
+      <section class="home-group" id={'topic-' + group.key}>
+        <h2 class="home-group-title">{group.label}</h2>
+        <div class="post-list">
+          {group.rows.map((row) => (
+            <a class="post-row" href={row.href}>
+              <span class="pr-main">
                 <span class="pr-title">{row.title}</span>
+                <span class="pr-desc">{row.desc}</span>
               </span>
-              <span class="pr-desc">{row.desc}</span>
-            </span>
-            <span class="pr-meta">
-              {row.meta.map((item) => (
-                <span>{item}</span>
-              ))}
-              <span class="pr-arrow" aria-hidden="true">→</span>
-            </span>
-          </a>
-        ))}
-      </div>
-    </section>
-  ))}
-
-  <section class="shell page-about">
-    <div class="page-about-card">
-      <p class="page-statement">{t.home.aboutStatement}</p>
-      <p>{t.home.aboutText}</p>
-      <a class="text-link" href={base + '/about/'}>{t.home.aboutLink}</a>
-    </div>
-  </section>
+              <span class="pr-meta">
+                {row.meta.map((item) => (
+                  <span>{item}</span>
+                ))}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 </BaseLayout>
