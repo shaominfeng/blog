@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-23",
+    "zh": "新增单篇《7 天出 Demo，22 天上线：我是怎么把 AI 搭成一条“能自己跑起来”的交付流水线的》，复盘把规范、数据库、测试环境、部署机器和浏览器接给 AI 的工程实践。",
+    "en": "New essay: Demo in 7 Days, Live in 22 — a retrospective on connecting specs, the database, test environment, deployment machine and browser so AI can run the delivery loop itself."
+  },
+  {
     "date": "2026-12-19",
     "zh": "全站编辑与视觉修整：重绘三张系列核心架构/封面 SVG（中英双语），重构《从对话到协作》偏笔记体章节，统一英文拼写为美式英语，补齐英文 RSS 与参考资料，并完成运维篇内部名称脱敏。",
     "en": "Site-wide editorial pass: redrew three core series diagrams and covers as bilingual SVGs, reworked note-style chapters in the AI evolution series, standardized English copy to US spelling, added an English RSS feed and references section, and anonymized internal names in the ops essay."
