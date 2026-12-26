@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import ChapterNav from '../components/ChapterNav.astro';
 import Toc from '../components/Toc.astro';
@@ -7,7 +8,9 @@ import { BLOG_UI, basePath, type Lang } from '../i18n';
 import {
   articleUrl,
   minutesOf,
+  seriesKeyOf,
   seriesUrl,
+  slugOf,
   type ArticleEntry,
   type SeriesEntry,
 } from '../lib/articles';
@@ -15,7 +18,7 @@ import {
 interface Props {
   entry: ArticleEntry;
   series: SeriesEntry;
-  /** 系列内的全部文章（阅读顺序），章节型系列用于左侧章节导航 */
+  /** 系列内的全部文章（阅读顺序），章节型系列用于侧边章节导航 */
   articles: ArticleEntry[];
   headings: { depth: number; slug: string; text: string }[];
   /** 在系列内的序号，从 1 开始 */
@@ -34,9 +37,31 @@ const isEssay = series.data.kind === 'essays';
 const canonical = new URL(articleUrl(entry), Astro.site).toString();
 const pad = (n: number) => String(n).padStart(2, '0');
 const ogImage = isEssay && data.cover ? SITE.base + data.cover : undefined;
-// 单篇只有在标题够多时才有目录；没有目录就收成一列，不留空的左栏
-const essayToc = headings.filter((heading) => heading.depth === 2).length >= 3;
+// 单篇有至少 2 个二级标题时显示目录；否则收成单列
+const essayToc = headings.filter((heading) => heading.depth === 2).length >= 2;
 const hasSide = !isEssay || essayToc;
+
+// 中英文等价路径（用于题头语言切换）
+const currentPath = Astro.url.pathname;
+const innerPath =
+  currentPath === SITE.base + '/en' || currentPath.startsWith(SITE.base + '/en/')
+    ? currentPath.slice((SITE.base + '/en').length)
+    : currentPath.slice(SITE.base.length);
+const altLang: Lang = lang === 'zh' ? 'en' : 'zh';
+const altId = `${altLang}/${seriesKeyOf(entry)}/${slugOf(entry)}`;
+const hasAltLang = (await getCollection('articles')).some((item) => item.id === altId);
+const zhPath = SITE.base + (innerPath || '/');
+const enPath = SITE.base + '/en' + (innerPath || '/');
+
+// 题头主/副标题拆分（仿 tech-sharing 杂志排版，逗号处自然断行）
+const colonMatch = !data.subtitle ? data.title.match(/^(.*?)(?:：|:\s)(.*)$/) : null;
+const headText = colonMatch ? colonMatch[1] : data.title;
+const tailText = data.subtitle || (colonMatch ? colonMatch[2] : '');
+const splitClauses = (text: string) =>
+  text
+    .split(/(?<=，|, )/)
+    .map((part) => ({ text: part.trim(), hasSpace: part.endsWith(' ') }))
+    .filter((part) => part.text);
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -67,7 +92,6 @@ const structuredData = {
       },
 };
 
-// 上一篇 / 下一篇：章节用“上一章 / 下一章”，单篇用“上一篇 / 下一篇”；到头时指向系列或全部写作
 const prevCard = prev
   ? {
       href: articleUrl(prev),
@@ -88,54 +112,93 @@ const nextCard = next
     : { href: base + '/', label: t.article.finished, title: t.article.backToCollection };
 ---
 
-<BaseLayout title={data.title} description={data.description} type="article" lang={lang} image={ogImage} structuredData={structuredData}>
+<BaseLayout title={data.title} description={data.description} type="article" lang={lang} image={ogImage} hideLangSwitch hasAltLang={hasAltLang} structuredData={structuredData}>
   <div class="progress" aria-hidden="true"></div>
 
-  <div class:list={['shell article-grid', { 'is-single': !hasSide }]}>
-    {!isEssay && <ChapterNav series={series} articles={articles} currentId={entry.id} headings={headings} lang={lang} />}
-    {isEssay && essayToc && (
-      <nav class="side-nav" aria-label={BLOG_UI[lang].tocLabel}>
-        <span class="side-part-label">{BLOG_UI[lang].tocLabel}</span>
-        <Toc headings={headings} lang={lang} />
+  <header class="shell article-hero">
+    <div class="article-topbar">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href={base + '/'}>{t.article.crumbsHome}</a>
+        <span class="sep">/</span>
+        {isEssay ? (
+          <a href={seriesUrl(series.id, lang)}>{t.nav.essays}</a>
+        ) : (
+          <>
+            <a href={seriesUrl(series.id, lang)}>{meta.title}</a>
+            <span class="sep">/</span>
+            <span>{t.article.chapter(pad(number))}</span>
+          </>
+        )}
       </nav>
-    )}
 
-    <div class="article-body">
-      <header class="article-hero">
-        <nav class="crumbs" aria-label="breadcrumb">
-          <a href={base + '/'}>{t.article.crumbsHome}</a>
-          <span class="sep">/</span>
-          {isEssay ? (
-            <a href={seriesUrl(series.id, lang)}>{t.nav.essays}</a>
+      {hasAltLang && (
+        <div class="hero-lang">
+          {lang === 'zh' ? (
+            <>
+              <strong>中文</strong>
+              <a href={enPath} hreflang="en">English</a>
+            </>
           ) : (
             <>
-              <a href={seriesUrl(series.id, lang)}>{meta.title}</a>
-              <span class="sep">/</span>
-              <span>{t.article.chapter(pad(number))}</span>
-            </>
-          )}
-        </nav>
-
-        {!isEssay && data.tags.includes(TAG.quick) && (
-          <span class="tag tag-hot tag-quick">{t.article.quickTag}</span>
-        )}
-
-        <h1>{data.title}</h1>
-        <p class="article-sub">{data.subtitle}</p>
-
-        <div class="article-meta">
-          <span>{data.date.replaceAll('-', '.')}</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>{t.article.minutes(minutesOf(entry))}</span>
-          {data.updated && (
-            <>
-              <span class="dot" aria-hidden="true"></span>
-              <span>{t.article.updatedOn(data.updated.replaceAll('-', '.'))}</span>
+              <a href={zhPath} hreflang="zh-CN">中文</a>
+              <strong>English</strong>
             </>
           )}
         </div>
-      </header>
+      )}
+    </div>
 
+    {!isEssay && data.tags.includes(TAG.quick) && (
+      <span class="tag tag-hot tag-quick">{t.article.quickTag}</span>
+    )}
+
+    <h1>
+      <span class="title">
+        {splitClauses(headText).map((clause) => (
+          <>
+            <span class="clause">{clause.text}</span>
+            {clause.hasSpace ? ' ' : ''}
+          </>
+        ))}
+      </span>
+      {tailText && (
+        <span class="subtitle">
+          {splitClauses(tailText).map((clause) => (
+            <>
+              <span class="clause">{clause.text}</span>
+              {clause.hasSpace ? ' ' : ''}
+            </>
+          ))}
+        </span>
+      )}
+    </h1>
+
+    <div class="byline">
+      <span>{SITE.author}</span>
+      <span>{data.date.replaceAll('-', '.')}</span>
+      <span>{t.article.minutes(minutesOf(entry))}</span>
+      {data.updated && <span>{t.article.updatedOn(data.updated.replaceAll('-', '.'))}</span>}
+      {data.tags.map((tag) => (
+        <span class="tag">{tag}</span>
+      ))}
+    </div>
+  </header>
+
+  <div class:list={['shell article-grid', { 'is-single': !hasSide }]}>
+    {hasSide && (
+      <aside class="toc" aria-label={t.tocLabel}>
+        <details class="toc-details" open>
+          <summary>{isEssay ? t.tocLabel : t.side.chapterNavLabel}</summary>
+          {isEssay ? (
+            <Toc headings={headings} lang={lang} />
+          ) : (
+            <ChapterNav series={series} articles={articles} currentId={entry.id} headings={headings} lang={lang} />
+          )}
+        </details>
+      </aside>
+    )}
+
+    <div class="article-body">
       {!isEssay && (
         <details class="mobile-toc">
           <summary>{t.article.chapterToc(pad(number))}</summary>
@@ -146,7 +209,7 @@ const nextCard = next
       )}
       {isEssay && essayToc && (
         <details class="mobile-toc">
-          <summary>{BLOG_UI[lang].tocLabel}</summary>
+          <summary>{t.tocLabel}</summary>
           <div class="mobile-nav">
             <Toc headings={headings} lang={lang} />
           </div>
@@ -187,57 +250,117 @@ const nextCard = next
 
   <script is:inline>
     (() => {
-      const bar = document.querySelector('.progress');
-      if (!bar) return;
+      const prose = document.querySelector('.prose');
+      if (!prose) return;
+      const zh = document.documentElement.lang.startsWith('zh');
+
+      // 1. Lead quote (before first h2) & centered pull quote (short single-paragraph blockquote after first h2)
+      const firstSection = prose.querySelector(':scope > h2');
+      const precedesSections = (el) =>
+        !firstSection || (el.compareDocumentPosition(firstSection) & Node.DOCUMENT_POSITION_FOLLOWING);
+      const pullLimit = zh ? 80 : 200;
+      prose.querySelectorAll(':scope > blockquote').forEach((quote) => {
+        if (firstSection && precedesSections(quote)) {
+          quote.classList.add('lead');
+        } else if (
+          quote.children.length === 1 &&
+          quote.firstElementChild.tagName === 'P' &&
+          quote.textContent.trim().length <= pullLimit
+        ) {
+          quote.classList.add('pull');
+        }
+      });
+
+      // 2. Wrap tables so they scroll horizontally & break out to full reading column width
+      prose.querySelectorAll(':scope > table').forEach((table) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        table.replaceWith(wrap);
+        wrap.append(table);
+      });
+
+      // 3. Wrap standalone images in figure with caption & zoom link
+      prose.querySelectorAll('p > img:only-child').forEach((image) => {
+        if (image.closest('figure')) return;
+        if (image.parentElement && image.parentElement.textContent.trim()) return;
+        const figure = document.createElement('figure');
+        const link = document.createElement('a');
+        link.href = image.getAttribute('src') || image.src;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        const caption = document.createElement('figcaption');
+        caption.textContent = image.alt || '';
+        image.parentElement.replaceWith(figure);
+        link.append(image);
+        figure.append(link);
+        if (image.alt) figure.append(caption);
+      });
+
+      // 4. Add copy button to code blocks
+      prose.querySelectorAll('pre').forEach((pre) => {
+        if (pre.querySelector('.code-copy')) return;
+        const code = pre.querySelector('code');
+        if (!code) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'code-copy';
+        button.textContent = zh ? '复制' : 'Copy';
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(code.innerText);
+            button.textContent = zh ? '已复制' : 'Copied';
+            setTimeout(() => {
+              button.textContent = zh ? '复制' : 'Copy';
+            }, 1800);
+          } catch {
+            button.textContent = zh ? '复制失败' : 'Failed';
+          }
+        });
+        pre.append(button);
+      });
+
+      // 5. Reading progress bar & TOC scrollspy (exact tech-sharing feel)
+      const progress = document.querySelector('.progress');
+      const tocLinks = Array.from(document.querySelectorAll('.article-toc a'));
+      const uniqueHrefs = Array.from(new Set(tocLinks.map((a) => a.getAttribute('href') || '')));
+      const sections = uniqueHrefs
+        .map((href) => ({ href, el: document.getElementById(decodeURIComponent(href.slice(1))) }))
+        .filter((item) => item.el);
+
       let ticking = false;
       const update = () => {
-        const root = document.documentElement;
-        const max = root.scrollHeight - root.clientHeight;
-        bar.style.width = (max > 0 ? (root.scrollTop / max) * 100 : 0) + '%';
+        const room = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress) {
+          progress.style.width = (room > 0 ? Math.min(100, (window.scrollY / room) * 100) : 0) + '%';
+        }
+        if (sections.length) {
+          const atBottom = window.scrollY >= room - 2;
+          const idx =
+            (atBottom
+              ? sections.length
+              : sections.filter((s) => s.el.getBoundingClientRect().top < 140).length) - 1;
+          const activeHref = idx >= 0 ? sections[idx].href : '';
+          tocLinks.forEach((a) => {
+            const isMatch = a.getAttribute('href') === activeHref;
+            a.classList.toggle('active', isMatch);
+            if (isMatch) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
+        }
         ticking = false;
       };
-      window.addEventListener('scroll', () => {
-        if (!ticking) {
-          window.requestAnimationFrame(update);
-          ticking = true;
-        }
-      }, { passive: true });
-      update();
-    })();
-  </script>
 
-  <script is:inline>
-    (() => {
-      const links = Array.from(document.querySelectorAll('.article-toc a'));
-      if (!links.length) return;
-      const targets = links
-        .map((link) => {
-          const href = link.getAttribute('href') || '';
-          const id = decodeURIComponent(href.replace('#', ''));
-          return { href, target: document.getElementById(id) };
-        })
-        .filter((item) => item.target);
-      if (!targets.length) return;
-
-      // 桌面与手机各有一份目录，高亮要同时点亮同一标题的两个链接
-      const setActive = (href) => {
-        links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === href));
-      };
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          if (visible.length) {
-            const match = targets.find((item) => item.target === visible[0].target);
-            if (match) setActive(match.href);
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(update);
+            ticking = true;
           }
         },
-        { rootMargin: '-90px 0px -70% 0px', threshold: 0 }
+        { passive: true }
       );
-
-      targets.forEach((item) => observer.observe(item.target));
+      update();
     })();
   </script>
 </BaseLayout>

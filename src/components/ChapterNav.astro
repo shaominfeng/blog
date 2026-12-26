@@ -35,7 +35,7 @@ const numberOf = (id: string) => String(sorted.findIndex((item) => item.id === i
 const groups = groupByPart(sorted);
 ---
 
-<nav class="side-nav" aria-label={t.side.chapterNavLabel}>
+<nav class="chapter-nav" aria-label={t.side.chapterNavLabel}>
   <a class="side-brand" href={seriesUrl(series.id, lang)}>
     {meta.title}
     <small>{t.series.chapterCount(sorted.length)}</small>

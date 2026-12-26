@@ -5,9 +5,10 @@ import { chapterSeries, seriesEntryUrl } from '../lib/articles';
 
 interface Props {
   lang?: Lang;
+  hideLangSwitch?: boolean;
 }
 
-const { lang = 'zh' } = Astro.props;
+const { lang = 'zh', hideLangSwitch = false } = Astro.props;
 const t = BLOG_UI[lang];
 const base = basePath(lang);
 
@@ -43,12 +44,14 @@ const altPath = (lang === 'en' ? SITE.base : SITE.base + '/en') + (isNotFound ? 
       <a href={base + '/essays/'} aria-current={isEssays ? 'page' : undefined}>{t.nav.essays}</a>
       <a href={seriesHref} aria-current={isSeries ? 'page' : undefined}>{t.nav.series}</a>
       <a href={base + '/about/'} aria-current={isAbout ? 'page' : undefined}>{t.nav.about}</a>
-      <a
-        class="lang-switch"
-        href={altPath}
-        hreflang={lang === 'en' ? 'zh-CN' : 'en'}
-        aria-label={t.nav.switchLabel}
-        title={t.nav.switchLabel}>{t.nav.switchText}</a>
+      {!hideLangSwitch && (
+        <a
+          class="lang-switch"
+          href={altPath}
+          hreflang={lang === 'en' ? 'zh-CN' : 'en'}
+          aria-label={t.nav.switchLabel}
+          title={t.nav.switchLabel}>{lang === 'en' ? '中文' : 'English'}</a>
+      )}
 
       {/* ≤640px 时上面的文字导航隐藏，由这个折叠菜单接替，否则手机上无法进入二级页 */}
       <details class="nav-compact">

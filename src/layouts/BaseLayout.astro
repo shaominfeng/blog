@@ -1,6 +1,4 @@
 ---
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/inter';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
@@ -19,6 +17,9 @@ interface Props {
   noindex?: boolean;
   /** 显式指定语言；缺省时按 URL 判断（/blog/en/ 为英文） */
   lang?: 'zh' | 'en';
+  hideLangSwitch?: boolean;
+  /** 是否存在另一语言镜像页；默认 true */
+  hasAltLang?: boolean;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -29,6 +30,8 @@ const {
   type = 'website',
   noindex = false,
   lang = langFromPath(Astro.url.pathname),
+  hideLangSwitch = false,
+  hasAltLang = true,
   structuredData,
 } = Astro.props;
 
@@ -47,7 +50,7 @@ const inner =
 const pairPath = (target: 'zh' | 'en') =>
   new URL((target === 'en' ? SITE.base + '/en' : SITE.base) + (inner || '/'), Astro.site).toString();
 // 404 等非页面产物不输出 hreflang
-const hasTranslation = !noindex && !path.endsWith('.html') && !path.endsWith('.xml');
+const hasTranslation = hasAltLang && !noindex && !path.endsWith('.html') && !path.endsWith('.xml');
 
 // 国内搜索引擎验证码（构建时通过环境变量注入，未设置则不输出）
 const BAIDU_VERIFY = import.meta.env.PUBLIC_BAIDU_VERIFY || '';
@@ -66,6 +69,7 @@ const BAIDU_PUSH_SNIPPET =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -108,7 +112,8 @@ const BAIDU_PUSH_SNIPPET =
       title={SITE.name + ' · ' + homeLabel}
       href={lang === 'en' ? SITE.base + '/en/rss.xml' : SITE.base + '/rss.xml'}
     />
-    <meta name="theme-color" content="#f7f3eb" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
     <meta name="generator" content={Astro.generator} />
 
     {structuredData && (
@@ -117,7 +122,7 @@ const BAIDU_PUSH_SNIPPET =
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skipLink}</a>
-    <SiteHeader lang={lang} />
+    <SiteHeader lang={lang} hideLangSwitch={hideLangSwitch} />
     <main id="main">
       <slot />
     </main>

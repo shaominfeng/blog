@@ -2,34 +2,34 @@
   <title id="title">AI Capability Evolution: From Conversation to Collaboration (2022–2026)</title>
   <desc id="desc">Five stages of evolution: 2022 Chat AI, 2023 Long-context AI, 2024 Reasoning AI, 2025 Agent AI, and 2026 Collaborative AI, showing how bottlenecks shift at each stage.</desc>
   <style>
-    .bg { fill: #f7f3eb; }
-    .card { fill: #fffdf8; stroke: #c3b7a2; stroke-width: 1.5; }
-    .card-hot { fill: #fffdf8; stroke: #cd431d; stroke-width: 2; }
-    .pill { fill: #f0e9dc; stroke: #d9d0bf; stroke-width: 1; }
-    .pill-hot { fill: #f2d9ce; stroke: #cd431d; stroke-width: 1; }
+    .bg { fill: #ffffff; }
+    .card { fill: #ffffff; stroke: #cccccc; stroke-width: 1.5; }
+    .card-hot { fill: #ffffff; stroke: #1b57b0; stroke-width: 2; }
+    .pill { fill: #f5f5f4; stroke: #e6e6e6; stroke-width: 1; }
+    .pill-hot { fill: #eef3fb; stroke: #1b57b0; stroke-width: 1; }
     .sans { font-family: "Inter Variable", system-ui, -apple-system, sans-serif; }
-    .serif { font-family: "Instrument Serif", Georgia, serif; }
+    .serif { font-family: Georgia, "Songti SC", serif; }
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .ink { fill: #17140f; }
-    .ink2 { fill: #453e33; }
-    .ink3 { fill: #6f6656; }
-    .acc { fill: #cd431d; }
-    .line { stroke: #d9d0bf; stroke-width: 1.25; }
-    .arr { stroke: #a53214; stroke-width: 1.75; fill: none; }
-    .spine { stroke: #c3b7a2; stroke-width: 2; }
+    .ink { fill: #111111; }
+    .ink2 { fill: #2b2b2b; }
+    .ink3 { fill: #6e6e6e; }
+    .acc { fill: #1b57b0; }
+    .line { stroke: #e6e6e6; stroke-width: 1.25; }
+    .arr { stroke: #15458d; stroke-width: 1.75; fill: none; }
+    .spine { stroke: #cccccc; stroke-width: 2; }
   </style>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#a53214" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#15458d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#e8dfcf" stroke-width="0.6"/>
+      <path d="M32 0H0V32" fill="none" stroke="#ebebea" stroke-width="0.6"/>
     </pattern>
   </defs>
 
   <rect class="bg" width="1280" height="680"/>
   <rect width="1280" height="680" fill="url(#grid)" opacity="0.55"/>
-  <rect x="28" y="28" width="1224" height="624" rx="4" fill="none" stroke="#d9d0bf" stroke-width="1"/>
+  <rect x="28" y="28" width="1224" height="624" rx="4" fill="none" stroke="#e6e6e6" stroke-width="1"/>
 
   <text class="mono acc" x="68" y="82" font-size="13" letter-spacing="2">TIMELINE · 2022.11 — 2026.01</text>
   <text class="serif ink" x="68" y="132" font-size="44">AI Capability Evolution: From Chat to Collaboration</text>
@@ -39,10 +39,10 @@
   <line class="spine" x1="176" y1="242" x2="1132" y2="242"/>
 
   <g transform="translate(68, 224)">
-    <circle cx="108" cy="18" r="8" fill="#17140f"/>
+    <circle cx="108" cy="18" r="8" fill="#111111"/>
     <text class="mono ink" x="108" y="54" text-anchor="middle" font-size="14" font-weight="600">2022</text>
     <rect class="card" x="0" y="72" width="216" height="260" rx="6"/>
-    <rect x="0" y="72" width="216" height="5" rx="2" fill="#453e33"/>
+    <rect x="0" y="72" width="216" height="5" rx="2" fill="#2b2b2b"/>
     <text class="mono ink3" x="20" y="106" font-size="11" letter-spacing="1.2">STAGE 01</text>
     <text class="serif ink" x="20" y="140" font-size="30">Chat AI</text>
     <line class="line" x1="20" y1="154" x2="196" y2="154"/>
@@ -56,10 +56,10 @@
   <line class="arr" x1="288" y1="426" x2="310" y2="426" marker-end="url(#arrow)"/>
 
   <g transform="translate(314, 224)">
-    <circle cx="108" cy="18" r="8" fill="#17140f"/>
+    <circle cx="108" cy="18" r="8" fill="#111111"/>
     <text class="mono ink" x="108" y="54" text-anchor="middle" font-size="14" font-weight="600">2023</text>
     <rect class="card" x="0" y="72" width="216" height="260" rx="6"/>
-    <rect x="0" y="72" width="216" height="5" rx="2" fill="#453e33"/>
+    <rect x="0" y="72" width="216" height="5" rx="2" fill="#2b2b2b"/>
     <text class="mono ink3" x="20" y="106" font-size="11" letter-spacing="1.2">STAGE 02</text>
     <text class="serif ink" x="20" y="140" font-size="30">Long Context</text>
     <line class="line" x1="20" y1="154" x2="196" y2="154"/>
@@ -73,10 +73,10 @@
   <line class="arr" x1="534" y1="426" x2="556" y2="426" marker-end="url(#arrow)"/>
 
   <g transform="translate(560, 224)">
-    <circle cx="108" cy="18" r="8" fill="#17140f"/>
+    <circle cx="108" cy="18" r="8" fill="#111111"/>
     <text class="mono ink" x="108" y="54" text-anchor="middle" font-size="14" font-weight="600">2024</text>
     <rect class="card" x="0" y="72" width="216" height="260" rx="6"/>
-    <rect x="0" y="72" width="216" height="5" rx="2" fill="#453e33"/>
+    <rect x="0" y="72" width="216" height="5" rx="2" fill="#2b2b2b"/>
     <text class="mono ink3" x="20" y="106" font-size="11" letter-spacing="1.2">STAGE 03</text>
     <text class="serif ink" x="20" y="140" font-size="30">Reasoning AI</text>
     <line class="line" x1="20" y1="154" x2="196" y2="154"/>
@@ -90,10 +90,10 @@
   <line class="arr" x1="780" y1="426" x2="802" y2="426" marker-end="url(#arrow)"/>
 
   <g transform="translate(806, 224)">
-    <circle cx="108" cy="18" r="9" fill="#cd431d"/>
+    <circle cx="108" cy="18" r="9" fill="#1b57b0"/>
     <text class="mono acc" x="108" y="54" text-anchor="middle" font-size="14" font-weight="600">2025</text>
     <rect class="card-hot" x="0" y="72" width="216" height="260" rx="6"/>
-    <rect x="0" y="72" width="216" height="6" rx="2" fill="#cd431d"/>
+    <rect x="0" y="72" width="216" height="6" rx="2" fill="#1b57b0"/>
     <text class="mono acc" x="20" y="106" font-size="11" letter-spacing="1.2">STAGE 04</text>
     <text class="serif ink" x="20" y="140" font-size="30">Agent AI</text>
     <line class="line" x1="20" y1="154" x2="196" y2="154"/>
@@ -107,10 +107,10 @@
   <line class="arr" x1="1026" y1="426" x2="1048" y2="426" marker-end="url(#arrow)"/>
 
   <g transform="translate(1052, 224)">
-    <circle cx="80" cy="18" r="9" fill="#cd431d"/>
+    <circle cx="80" cy="18" r="9" fill="#1b57b0"/>
     <text class="mono acc" x="80" y="54" text-anchor="middle" font-size="14" font-weight="600">2026</text>
     <rect class="card-hot" x="0" y="72" width="160" height="260" rx="6"/>
-    <rect x="0" y="72" width="160" height="6" rx="2" fill="#cd431d"/>
+    <rect x="0" y="72" width="160" height="6" rx="2" fill="#1b57b0"/>
     <text class="mono acc" x="16" y="106" font-size="11" letter-spacing="1.2">STAGE 05</text>
     <text class="serif ink" x="16" y="140" font-size="28">Collab AI</text>
     <line class="line" x1="16" y1="154" x2="144" y2="154"/>
